@@ -3031,4 +3031,19 @@ if ("IntersectionObserver" in window) {
 
 observeScrollReveals();
 setLanguage(language);
-void loadEditableContent();
+// Charge les fiches depuis le fichier JSON
+fetch('/content/sheets.json')
+  .then(res => res.json())
+  .then(data => {
+    sheets = data.sheets || [];
+    
+    // On relance l'affichage de ta page maintenant que "sheets" est rempli
+    setLanguage(language);
+    
+    // Si ton site a une fonction pour dessiner les fiches (ex: renderRoute, renderSheets...), 
+    // elle va se relancer via le hashchange ou le setLanguage.
+    if (typeof renderRoute === 'function') {
+      renderRoute();
+    }
+  })
+  .catch(err => console.error("Erreur de chargement des fiches:", err));
