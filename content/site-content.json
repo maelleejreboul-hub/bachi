@@ -1,0 +1,20 @@
+{
+  "session": "2027",
+  "coefficients": [
+    { "group": "terminal", "title": { "fr": "Spécialité 1", "es": "Especialidad 1" }, "value": 16, "bachibacSpecific": false },
+    { "group": "terminal", "title": { "fr": "Spécialité 2", "es": "Especialidad 2" }, "value": 16, "bachibacSpecific": false },
+    { "group": "terminal", "title": { "fr": "Langue et littérature espagnoles", "es": "Lengua y literatura españolas" }, "value": 15, "bachibacSpecific": true },
+    { "group": "terminal", "title": { "fr": "Histoire-géographie en espagnol", "es": "Historia y geografía en español" }, "value": 15, "bachibacSpecific": true },
+    { "group": "terminal", "title": { "fr": "Français écrit et oral", "es": "Francés escrito y oral" }, "value": 10, "bachibacSpecific": false },
+    { "group": "terminal", "title": { "fr": "Philosophie", "es": "Filosofía" }, "value": 8, "bachibacSpecific": false },
+    { "group": "terminal", "title": { "fr": "Grand oral", "es": "Gran oral" }, "value": 8, "bachibacSpecific": false },
+    { "group": "continuous", "title": { "fr": "Spécialité abandonnée en première", "es": "Especialidad abandonada en primero" }, "value": 8, "bachibacSpecific": false },
+    { "group": "continuous", "title": { "fr": "LVB", "es": "Segunda lengua extranjera" }, "value": 6, "bachibacSpecific": false },
+    { "group": "continuous", "title": { "fr": "Enseignement scientifique", "es": "Enseñanza científica" }, "value": 6, "bachibacSpecific": false },
+    { "group": "continuous", "title": { "fr": "EPS", "es": "Educación física y deportiva" }, "value": 6, "bachibacSpecific": false },
+    { "group": "continuous", "title": { "fr": "EMC", "es": "Educación moral y cívica" }, "value": 2, "bachibacSpecific": false },
+    { "group": "anticipated", "title": { "fr": "Mathématiques anticipées", "es": "Matemáticas anticipadas" }, "value": 2, "bachibacSpecific": false }
+  ],
+  "addedSheets": [],
+  "sheetAdditions": []
+}

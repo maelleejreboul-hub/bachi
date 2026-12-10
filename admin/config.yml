@@ -1,0 +1,159 @@
+backend:
+  name: git-gateway
+
+locale: fr
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "revision-content"
+    label: "Contenus de révision"
+    files:
+      - name: "site-content"
+        label: "Fiches et coefficients"
+        file: "content/site-content.json"
+        format: "json"
+        fields:
+          - label: "Session du graphique"
+            name: "session"
+            widget: "string"
+            required: true
+          - label: "Coefficients"
+            name: "coefficients"
+            widget: "list"
+            summary: "{{fields.title.fr}} — {{fields.value}}"
+            fields:
+              - label: "Catégorie"
+                name: "group"
+                widget: "select"
+                options:
+                  - { label: "Épreuves terminales", value: "terminal" }
+                  - { label: "Contrôle continu", value: "continuous" }
+                  - { label: "Épreuve anticipée", value: "anticipated" }
+              - label: "Nom en français et en espagnol"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "string" }
+                  - { label: "Espagnol", name: "es", widget: "string" }
+              - { label: "Coefficient", name: "value", widget: "number", value_type: "int", min: 1 }
+              - { label: "Épreuve spécifique Bachibac", name: "bachibacSpecific", widget: "boolean", default: false }
+          - label: "Nouvelles fiches"
+            name: "addedSheets"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.id}} — {{fields.title.fr}}"
+            fields:
+              - { label: "Identifiant (minuscules et tirets)", name: "id", widget: "string" }
+              - label: "Matière"
+                name: "subject"
+                widget: "select"
+                options:
+                  - { label: "Histoire", value: "history" }
+                  - { label: "Géographie", value: "geography" }
+                  - { label: "Littérature", value: "literature" }
+              - label: "Titre"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "string" }
+                  - { label: "Espagnol", name: "es", widget: "string" }
+              - label: "Sous-titre"
+                name: "subtitle"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "string" }
+                  - { label: "Espagnol", name: "es", widget: "string" }
+              - label: "Introduction"
+                name: "lead"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "text" }
+                  - { label: "Espagnol", name: "es", widget: "text" }
+              - label: "Idées à retenir"
+                name: "facts"
+                widget: "object"
+                fields:
+                  - { label: "Idées en français", name: "fr", widget: "list", field: { label: "Idée", name: "idea", widget: "text" } }
+                  - { label: "Idées en espagnol", name: "es", widget: "list", field: { label: "Idea", name: "idea", widget: "text" } }
+              - label: "Dates et repères"
+                name: "dates"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Date ou période", name: "date", widget: "string" }
+                  - { label: "Français", name: "fr", widget: "text" }
+                  - { label: "Espagnol", name: "es", widget: "text" }
+              - label: "Bilan"
+                name: "takeaway"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "text" }
+                  - { label: "Espagnol", name: "es", widget: "text" }
+              - label: "Carte mémoire — question"
+                name: "question"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "text" }
+                  - { label: "Espagnol", name: "es", widget: "text" }
+              - label: "Carte mémoire — réponse"
+                name: "answer"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "text" }
+                  - { label: "Espagnol", name: "es", widget: "text" }
+              - label: "Mots-clés"
+                name: "tags"
+                widget: "object"
+                fields:
+                  - { label: "Français", name: "fr", widget: "list", field: { label: "Mot-clé", name: "tag", widget: "string" } }
+                  - { label: "Espagnol", name: "es", widget: "list", field: { label: "Palabra clave", name: "tag", widget: "string" } }
+          - label: "Compléments aux fiches existantes"
+            name: "sheetAdditions"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{fields.sheetId}}"
+            fields:
+              - label: "Fiche à compléter"
+                name: "sheetId"
+                widget: "select"
+                options:
+                  - { label: "Le monde en 1945", value: "1945-world" }
+                  - { label: "Guerre froide et nouvel ordre mondial", value: "cold-war" }
+                  - { label: "Décolonisations et émergence du tiers-monde", value: "decolonization-third-world" }
+                  - { label: "La France depuis 1945", value: "france-since-1945" }
+                  - { label: "L'Espagne : dictature et transition", value: "spain-franco-transition" }
+                  - { label: "La construction européenne", value: "europe-construction" }
+                  - { label: "La guerre civile espagnole", value: "spanish-civil-war" }
+                  - { label: "L'Espagne démocratique", value: "spain-democracy" }
+                  - { label: "Le monde après la guerre froide", value: "post-cold-war" }
+                  - { label: "La France et l'Europe depuis 1989", value: "france-europe-since-1989" }
+                  - { label: "Les flux de la mondialisation", value: "globalization-flows" }
+                  - { label: "Les acteurs de la mondialisation", value: "global-actors" }
+                  - { label: "Mers et océans au cœur de la mondialisation", value: "seas-oceans-globalization" }
+                  - { label: "Les territoires de l'Union européenne", value: "eu-territories" }
+                  - { label: "La France et l'Espagne : territoires", value: "france-spain-geography" }
+                  - { label: "Urbanisation et métropolisation", value: "urbanisation-metropolisation" }
+                  - { label: "Ressources et développement durable", value: "resources-sustainability" }
+                  - { label: "Agriculture et alimentation", value: "agriculture-food" }
+                  - { label: "Tourisme et mobilités", value: "tourism-mobility" }
+                  - { label: "Le Siècle d'or", value: "medieval-golden-age" }
+                  - { label: "Romantisme et réalisme", value: "nineteenth-century" }
+                  - { label: "La Génération de 98 et celle de 27", value: "generation-98-27" }
+                  - { label: "Littératures latino-américaines", value: "latin-american" }
+                  - { label: "Méthode d'analyse littéraire", value: "literary-analysis" }
+              - label: "Idées supplémentaires"
+                name: "extraFacts"
+                widget: "object"
+                fields:
+                  - { label: "En français", name: "fr", widget: "list", required: false, field: { label: "Idée", name: "idea", widget: "text" } }
+                  - { label: "En espagnol", name: "es", widget: "list", required: false, field: { label: "Idea", name: "idea", widget: "text" } }
+              - label: "Dates supplémentaires"
+                name: "dates"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Date ou période", name: "date", widget: "string" }
+                  - { label: "Français", name: "fr", widget: "text" }
+                  - { label: "Espagnol", name: "es", widget: "text" }

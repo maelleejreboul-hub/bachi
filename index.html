@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Révise le Bachibac avec des fiches claires, des cartes mémoire et des repères essentiels en histoire, géographie et littérature espagnole."
+    />
+    <meta name="theme-color" content="#fff8eb" />
+    <title>Revision Bachi — Révise avec confiance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#fiches" data-i18n="skip">Aller aux fiches</a>
+    <header class="site-header">
+      <a class="brand" href="#accueil" aria-label="Revision Bachi — accueil" data-i18n-aria="brandLabel">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>revision<span class="brand-accent">bachi</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale" data-i18n-aria="navLabel">
+        <a href="#fiches" data-i18n="navSheets">Les fiches</a>
+        <a href="#grammaire" data-i18n="navGrammar">Grammaire</a>
+        <a href="#methode" data-i18n="navMethod">La méthode</a>
+        <a href="#epreuves" data-i18n="navExam">Les épreuves</a>
+        <a href="#oeuvres" data-i18n="navWorks">Les œuvres</a>
+        <a href="#quizs" data-i18n="navQuiz">Quiz</a>
+        <a href="#annales" data-i18n="navArchive">Annales</a>
+        <a href="#apropos" data-i18n="navAbout">À propos</a>
+      </nav>
+      <div class="header-actions">
+        <button class="language-switch" id="language-switch" type="button" aria-label="Switch language">
+          <span class="language-dot"></span>
+          <span id="language-label">FR</span>
+          <span class="language-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <a class="header-cta" href="#fiches" data-i18n="start">Commencer</a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">TON ESPACE DE RÉVISION BACHIBAC</span></div>
+          <div class="hero-pill"><span>✦</span><span data-i18n="heroPill">TERMINALE · ÉDITION 2027</span></div>
+          <h1 data-i18n-html="heroTitle">Moins de stress.<br /><span>Plus de déclics.</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">
+            Des fiches claires, des idées qui restent et un petit pas de plus chaque jour. On révise ensemble ?
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#fiches"><span data-i18n="exploreSheets">Explorer les fiches</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#methode"><span data-i18n="howItWorks">Comment ça marche</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true"><span>✦</span><span>✎</span><span>◉</span></div>
+            <p data-i18n-html="heroProof"><strong>Une notion à la fois.</strong><br />À ton rythme, dans les deux langues.</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration d'un bureau de révision" data-i18n-aria="heroArtLabel" role="img">
+          <div class="art-sun"></div>
+          <div class="art-label art-label-top"><span>01</span><span data-i18n="artLabelOne">COMPRENDRE</span></div>
+          <div class="art-paper paper-back"><span class="paper-rule"></span><span class="paper-rule short"></span><span class="paper-rule"></span><span class="paper-rule medium"></span><span class="paper-rule short"></span></div>
+          <div class="art-paper paper-front">
+            <div class="paper-top"><span class="paper-stamp">RB.</span><span data-i18n="artSheet">FICHE Nº 04</span></div>
+            <p class="paper-kicker" data-i18n="artSubject">HISTOIRE · TERMINALE</p>
+            <h2>España<br /><em>en transición</em></h2>
+            <div class="paper-timeline"><span>1975</span><i></i><span>1978</span><i></i><span>1982</span></div>
+            <div class="paper-note"><span>✳</span><span data-i18n="artNote">Une démocratie qui se construit.</span></div>
+          </div>
+          <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+          <div class="art-label art-label-bottom"><span class="label-dot"></span><span data-i18n="artLabelTwo">RÉVISER À TA FAÇON</span></div>
+          <div class="hero-sticker" aria-hidden="true"><span>✳</span><strong>¡VAMOS!</strong><small>FR · ES · BAC</small></div>
+          <span class="hero-art-caption">FR ↔ ES <span>•</span> BAC 2027</span>
+        </div>
+        <div class="hero-bottom">
+          <span data-i18n="heroBottom">HISTOIRE · GÉOGRAPHIE · LITTÉRATURE ESPAGNOLE</span>
+            <span><span data-i18n="scrollExplore">DÉFILE POUR EXPLORER</span> <span aria-hidden="true">↓</span></span>
+        </div>
+      </section>
+
+      <section class="quick-stats" aria-label="Contenu du site" data-i18n-aria="statsLabel">
+        <div class="stat"><strong>24</strong><span data-i18n="statSheets">fiches pour réviser</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>03</strong><span data-i18n="statSubjects">matières essentielles</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>FR<span class="stat-arrow">↔</span>ES</strong><span data-i18n="statLanguages">un parcours bilingue</span></div>
+        <div class="stat-note"><span class="mini-star">✳</span><span data-i18n="statNote">Le progrès, pas la perfection.</span></div>
+      </section>
+
+      <section class="sheets-section section-wrap" id="fiches">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="sheetsEyebrow">TA BOÎTE À OUTILS</span></div>
+            <h2 data-i18n-html="sheetsTitle">Les idées clés,<br /><span>sans le brouillard.</span></h2>
+          </div>
+          <p class="section-intro" data-i18n="sheetsIntro">Choisis un thème, explore sa fiche, puis teste-toi. Pas besoin de tout retenir d'un coup.</p>
+        </div>
+        <div class="library-toolbar">
+          <div class="filter-list" role="group" aria-label="Filtrer par matière" data-i18n-aria="filterLabel">
+            <button class="filter-chip is-active" data-filter="all" type="button" data-i18n="filterAll">Tout voir <span>24</span></button>
+            <button class="filter-chip" data-filter="history" type="button" data-i18n="filterHistory">Histoire <span>10</span></button>
+            <button class="filter-chip" data-filter="geography" type="button" data-i18n="filterGeography">Géographie <span>09</span></button>
+            <button class="filter-chip" data-filter="literature" type="button" data-i18n="filterLiterature">Littérature <span>05</span></button>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" aria-label="Chercher parmi les fiches" data-i18n-aria="searchTitle" placeholder="Chercher un thème…" data-i18n-placeholder="searchPlaceholder" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="progress-strip" aria-live="polite">
+          <div class="progress-copy"><span class="progress-icon">✳</span><span id="progress-text">Tu n'as pas encore commencé — choisis une fiche pour te lancer.</span></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+          <span class="progress-count" id="progress-count">0 / 24</span>
+        </div>
+        <p class="content-load-error" id="content-load-error" role="alert" hidden></p>
+        <div class="sheets-grid" id="sheets-grid" aria-live="polite"></div>
+        <p class="no-results" id="no-results" hidden data-i18n="noResults">Aucune fiche ne correspond. Essaie un autre mot-clé.</p>
+        <div class="curriculum-note">
+          <span class="note-icon">i</span>
+          <p data-i18n-html="curriculumNote"><strong>Un repère utile :</strong> les programmes d'histoire-géographie sont nationaux. En littérature, les œuvres étudiées peuvent varier selon les classes et les années ; ces fiches couvrent les grands repères et méthodes, pas une liste figée d'œuvres au programme.</p>
+        </div>
+      </section>
+
+      <section class="gram-section section-wrap" id="grammaire">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="gramEyebrow">GRAMMAIRE SANS PANIQUE</span></div>
+            <h2 data-i18n-html="gramTitle">Les bons mots.<br /><span>Les bons temps.</span></h2>
+          </div>
+          <p class="section-intro" data-i18n="gramIntro">Du vocabulaire utile et des fiches claires pour choisir et former les temps espagnols.</p>
+        </div>
+        <div class="grammar-toolbar">
+          <div class="filter-list" role="group" aria-label="Filtrer les fiches de grammaire" data-i18n-aria="grammarFilterLabel">
+            <button class="grammar-filter is-active" data-grammar-filter="all" type="button" data-i18n="gramFilterAll">Tout voir</button>
+            <button class="grammar-filter" data-grammar-filter="vocabulary" type="button" data-i18n="gramFilterVocab">Vocabulaire</button>
+            <button class="grammar-filter" data-grammar-filter="tense" type="button" data-i18n="gramFilterTenses">Temps verbaux</button>
+          </div>
+        </div>
+        <div class="grammar-grid" id="grammar-grid"></div>
+      </section>
+
+      <section class="works-section section-wrap" id="oeuvres">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="worksEyebrow">LECTURES & ANALYSES</span></div>
+            <h2 data-i18n-html="worksTitle">Les œuvres,<br /><span>en profondeur.</span></h2>
+          </div>
+          <p class="section-intro" data-i18n="worksIntro">Résumé, parcours de lecture, passages à analyser et repères sur les auteurs.</p>
+        </div>
+        <div class="works-grid">
+          <article class="work-card work-history">
+            <div class="work-card-top"><span class="work-icon" aria-hidden="true">📖</span><span class="work-type" data-i18n="workNovel">ROMAN</span></div>
+            <h3>Historia de una maestra</h3>
+            <p data-i18n="workHistoriaSummary">Le parcours de Gabriela, institutrice, dans une Espagne en pleine transformation.</p>
+            <span class="work-author">Josefina Aldecoa</span>
+            <button class="work-card-open" data-work="historia-de-una-maestra" data-i18n-aria="workOpenHistoria" type="button"></button>
+            <span class="work-card-cta" aria-hidden="true"><span data-i18n="workOpen">Ouvrir la fiche de lecture</span><span>↗</span></span>
+          </article>
+          <article class="work-card work-lines">
+            <div class="work-card-top"><span class="work-icon" aria-hidden="true">📝</span><span class="work-type" data-i18n="workText">ŒUVRE AU PROGRAMME</span></div>
+            <h3>Entre líneas: el cuento o la vida</h3>
+            <p data-i18n="workLinesSummary">Une fiche détaillée avec résumé, passages clés et repères sur l’auteur.</p>
+            <span class="work-author" data-i18n="workLinesAuthor">Fiche en préparation</span>
+            <button class="work-card-open" data-work="entre-lineas" data-i18n-aria="workOpenLines" type="button"></button>
+            <span class="work-card-cta" aria-hidden="true"><span data-i18n="workOpen">Ouvrir la fiche de lecture</span><span>↗</span></span>
+          </article>
+        </div>
+        <p class="works-note" data-i18n="worksNote">Les œuvres au programme peuvent varier selon les classes et les années.</p>
+      </section>
+
+      <section class="quiz-section section-wrap" id="quizs">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="quizEyebrow">PETITS QUIZ, GRANDS DÉCLICS</span></div>
+            <h2 data-i18n-html="quizTitle">Teste tes repères.<br /><span>À ton rythme.</span></h2>
+          </div>
+          <p class="section-intro" data-i18n="quizIntro">Un quiz bilingue par matière, avec une correction immédiate pour comprendre tes erreurs.</p>
+        </div>
+        <div class="quiz-grid" id="quiz-grid"></div>
+      </section>
+
+      <section class="method-section" id="methode">
+        <div class="method-inner section-wrap">
+          <div class="method-copy">
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span data-i18n="methodEyebrow">UNE MÉTHODE QUI TIENT LA ROUTE</span></div>
+            <h2 data-i18n-html="methodTitle">Comprendre.<br /><span>Se rappeler.</span><br />Réussir.</h2>
+            <p data-i18n="methodDescription">Relis moins. Récupère l'information de mémoire, vérifie, puis reviens-y plus tard. C'est l'effort qui fait la différence.</p>
+            <a class="button button-light" href="#fiches"><span data-i18n="tryMethod">Tester la méthode</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="method-steps">
+            <article class="method-step">
+              <span class="step-number">01</span><div class="step-icon step-icon-book">▤</div>
+              <div><h3 data-i18n="stepOneTitle">Lis pour comprendre</h3><p data-i18n="stepOneBody">Repère les dates, les notions et les liens de cause à effet. Pas de surlignage arc-en-ciel.</p></div><span class="step-arrow">↗</span>
+            </article>
+            <article class="method-step">
+              <span class="step-number">02</span><div class="step-icon step-icon-cards">▱</div>
+              <div><h3 data-i18n="stepTwoTitle">Cache et rappelle</h3><p data-i18n="stepTwoBody">Retourne la carte et formule la réponse avec tes propres mots, à voix haute ou par écrit.</p></div><span class="step-arrow">↗</span>
+            </article>
+            <article class="method-step">
+              <span class="step-number">03</span><div class="step-icon step-icon-repeat">↻</div>
+              <div><h3 data-i18n="stepThreeTitle">Reviens-y demain</h3><p data-i18n="stepThreeBody">Une courte révision espacée vaut mieux qu'une longue nuit blanche. Tu construis des réflexes.</p></div><span class="step-arrow">↗</span>
+            </article>
+          </div>
+          <span class="method-decoration" aria-hidden="true">✳</span>
+        </div>
+      </section>
+
+      <section class="exam-section" id="epreuves">
+        <div class="exam-inner section-wrap">
+          <div class="exam-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="examEyebrow">LE MODE EXAMEN, SANS PANIQUE</span></div>
+              <h2 data-i18n-html="examTitle">Tu sais plus<br /><span>que tu ne crois.</span></h2>
+            </div>
+            <p data-i18n="examIntro">Des méthodes pas-à-pas pour organiser tes idées et montrer ce que tu sais. Adapte toujours ta réponse au sujet et aux consignes de ton professeur.</p>
+          </div>
+          <div class="exam-grid">
+            <article class="exam-card exam-history">
+              <div class="exam-card-top"><span class="exam-icon" aria-hidden="true">🧭</span><span class="exam-index">01</span></div>
+              <span class="exam-subject" data-i18n="examHistoryLabel">HISTOIRE</span>
+              <h3 data-i18n="examHistoryTitle">Construire une composition</h3>
+              <p class="exam-card-intro" data-i18n="examHistoryIntro">Une réponse organisée, avec une idée directrice et des repères précis.</p>
+              <ol class="exam-steps">
+                <li><span>1</span><div><strong data-i18n="examHistoryStepOneTitle">Décode le sujet</strong><small data-i18n="examHistoryStepOne">Repère le verbe, les dates, les lieux et les mots-clés.</small></div></li>
+                <li><span>2</span><div><strong data-i18n="examHistoryStepTwoTitle">Pose ta question</strong><small data-i18n="examHistoryStepTwo">Transforme le sujet en une problématique claire.</small></div></li>
+                <li><span>3</span><div><strong data-i18n="examHistoryStepThreeTitle">Bâtis ton plan</strong><small data-i18n="examHistoryStepThree">Classe tes idées en 2 ou 3 parties qui répondent au sujet.</small></div></li>
+                <li><span>4</span><div><strong data-i18n="examHistoryStepFourTitle">Prouve chaque idée</strong><small data-i18n="examHistoryStepFour">Ajoute dates, acteurs et exemples, puis explique leur intérêt.</small></div></li>
+                <li><span>5</span><div><strong data-i18n="examHistoryStepFiveTitle">Conclue franchement</strong><small data-i18n="examHistoryStepFive">Réponds à la problématique en quelques phrases.</small></div></li>
+              </ol>
+              <div class="exam-reminder" data-i18n="examHistoryReminder">✦ Repère → question → plan → preuves</div>
+              <div class="exam-card-cta" aria-hidden="true"><span data-i18n="examOpen">Voir le plan détaillé</span><span>↗</span></div>
+              <button class="exam-card-open" data-method="history-composition" data-i18n-aria="examOpen" type="button"></button>
+            </article>
+
+            <article class="exam-card exam-geography">
+              <div class="exam-card-top"><span class="exam-icon" aria-hidden="true">🗺️</span><span class="exam-index">02</span></div>
+              <span class="exam-subject" data-i18n="examGeoLabel">GÉOGRAPHIE</span>
+              <h3 data-i18n="examGeoTitle">Lire un document avec méthode</h3>
+              <p class="exam-card-intro" data-i18n="examGeoIntro">Décris ce que tu observes, puis explique ce que ça révèle sur l’espace.</p>
+              <ol class="exam-steps">
+                <li><span>1</span><div><strong data-i18n="examGeoStepOneTitle">Présente la source</strong><small data-i18n="examGeoStepOne">Nature, date, auteur, échelle et territoire représenté.</small></div></li>
+                <li><span>2</span><div><strong data-i18n="examGeoStepTwoTitle">Lis la légende ou les données</strong><small data-i18n="examGeoStepTwo">Choisis un chiffre, un lieu ou un contraste précis à citer.</small></div></li>
+                <li><span>3</span><div><strong data-i18n="examGeoStepThreeTitle">Fais ressortir l’organisation</strong><small data-i18n="examGeoStepThree">Repère les centres, les axes, les marges et les évolutions.</small></div></li>
+                <li><span>4</span><div><strong data-i18n="examGeoStepFourTitle">Explique avec le cours</strong><small data-i18n="examGeoStepFour">Relie l’observation à une notion et à un exemple situé.</small></div></li>
+                <li><span>5</span><div><strong data-i18n="examGeoStepFiveTitle">Garde du recul</strong><small data-i18n="examGeoStepFive">Précise ce que le document montre — et ce qu’il ne montre pas.</small></div></li>
+              </ol>
+              <div class="exam-reminder" data-i18n="examGeoReminder">✦ Je vois… / Cela s’explique par…</div>
+              <div class="exam-card-cta" aria-hidden="true"><span data-i18n="examOpen">Voir le plan détaillé</span><span>↗</span></div>
+              <button class="exam-card-open" data-method="geography-documents" data-i18n-aria="examOpen" type="button"></button>
+            </article>
+
+            <article class="exam-card exam-literature">
+              <div class="exam-card-top"><span class="exam-icon" aria-hidden="true">📚</span><span class="exam-index">03</span></div>
+              <span class="exam-subject" data-i18n="examLitLabel">LITTÉRATURE ESPAGNOLE</span>
+              <h3 data-i18n="examLitTitle">Analyser un texte, pas le résumer</h3>
+              <p class="exam-card-intro" data-i18n="examLitIntro">Chaque interprétation s’appuie sur un détail du texte et explique son effet.</p>
+              <ol class="exam-steps">
+                <li><span>1</span><div><strong data-i18n="examLitStepOneTitle">Situe l’extrait</strong><small data-i18n="examLitStepOne">Repère l’œuvre, la voix, la situation et le contexte utile.</small></div></li>
+                <li><span>2</span><div><strong data-i18n="examLitStepTwoTitle">Trouve l’enjeu</strong><small data-i18n="examLitStepTwo">Demande-toi ce que le texte fait comprendre ou ressentir.</small></div></li>
+                <li><span>3</span><div><strong data-i18n="examLitStepThreeTitle">Organise tes axes</strong><small data-i18n="examLitStepThree">Construis 2 ou 3 idées qui font avancer ton interprétation.</small></div></li>
+                <li><span>4</span><div><strong data-i18n="examLitStepFourTitle">Cite et analyse</strong><small data-i18n="examLitStepFour">Courte citation, procédé repéré, effet expliqué : les trois vont ensemble.</small></div></li>
+                <li><span>5</span><div><strong data-i18n="examLitStepFiveTitle">Relie au sens</strong><small data-i18n="examLitStepFive">Montre comment les choix d’écriture servent l’idée principale.</small></div></li>
+              </ol>
+              <div class="exam-reminder" data-i18n="examLitReminder">✦ Idée + citation + interprétation</div>
+              <div class="exam-card-cta" aria-hidden="true"><span data-i18n="examOpen">Voir le plan détaillé</span><span>↗</span></div>
+              <button class="exam-card-open" data-method="literature-analysis" data-i18n-aria="examOpen" type="button"></button>
+            </article>
+
+            <article class="exam-card exam-spanish">
+              <div class="exam-card-top"><span class="exam-icon" aria-hidden="true">✍️</span><span class="exam-index">04</span></div>
+              <span class="exam-subject" data-i18n="examEsLabel">RÉDIGER EN ESPAGNOL</span>
+              <h3 data-i18n="examEsTitle">Fais entendre ta pensée</h3>
+              <p class="exam-card-intro" data-i18n="examEsIntro">Une langue claire et des arguments bien reliés valent mieux que des phrases compliquées.</p>
+              <ol class="exam-steps">
+                <li><span>1</span><div><strong data-i18n="examEsStepOneTitle">Réponds à la consigne</strong><small data-i18n="examEsStepOne">Prends position ou annonce clairement l’idée que tu défends.</small></div></li>
+                <li><span>2</span><div><strong data-i18n="examEsStepTwoTitle">Un paragraphe, une idée</strong><small data-i18n="examEsStepTwo">Explique l’argument et appuie-le sur un exemple pertinent.</small></div></li>
+                <li><span>3</span><div><strong data-i18n="examEsStepThreeTitle">Relie tes idées</strong><small data-i18n="examEsStepThree">Utilise des connecteurs pour guider la lecture, sans les empiler.</small></div></li>
+                <li><span>4</span><div><strong data-i18n="examEsStepFourTitle">Choisis des phrases sûres</strong><small data-i18n="examEsStepFour">Vérifie les temps, les accords, les accents et les mots de liaison.</small></div></li>
+                <li><span>5</span><div><strong data-i18n="examEsStepFiveTitle">Garde 5 minutes pour relire</strong><small data-i18n="examEsStepFive">Corrige d’abord les erreurs que tu sais repérer facilement.</small></div></li>
+              </ol>
+              <div class="exam-reminder" data-i18n="examEsReminder">✦ Consigne → idée → exemple → relecture</div>
+              <div class="exam-card-cta" aria-hidden="true"><span data-i18n="examOpen">Voir le plan détaillé</span><span>↗</span></div>
+              <button class="exam-card-open" data-method="spanish-writing" data-i18n-aria="examOpen" type="button"></button>
+            </article>
+
+            <article class="exam-card exam-spanish exam-oral">
+              <div class="exam-card-top"><span class="exam-icon" aria-hidden="true">🎙️</span><span class="exam-index">05</span></div>
+              <span class="exam-subject" data-i18n="examOralLabel">EXPRESSION ORALE EN ESPAGNOL</span>
+              <h3 data-i18n="examOralTitle">Prendre la parole avec méthode</h3>
+              <p class="exam-card-intro" data-i18n="examOralIntro">Structure ton intervention, appuie tes idées sur des exemples et parle sans lire un texte rédigé.</p>
+              <ol class="exam-steps">
+                <li><span>1</span><div><strong data-i18n="examOralStepOneTitle">Clarifie le format</strong><small data-i18n="examOralStepOne">Vérifie le sujet, la durée, le support et l'échange attendu.</small></div></li>
+                <li><span>2</span><div><strong data-i18n="examOralStepTwoTitle">Prépare ta réponse</strong><small data-i18n="examOralStepTwo">Choisis une idée directrice, deux ou trois étapes et des exemples.</small></div></li>
+                <li><span>3</span><div><strong data-i18n="examOralStepThreeTitle">Lance clairement l'exposé</strong><small data-i18n="examOralStepThree">Présente le thème, la question et le chemin que tu vas suivre.</small></div></li>
+                <li><span>4</span><div><strong data-i18n="examOralStepFourTitle">Développe sans lire</strong><small data-i18n="examOralStepFour">Utilise des notes brèves, des phrases claires et des transitions.</small></div></li>
+                <li><span>5</span><div><strong data-i18n="examOralStepFiveTitle">Conclue et échange</strong><small data-i18n="examOralStepFive">Réponds au sujet, écoute la question et reformule si besoin.</small></div></li>
+              </ol>
+              <div class="exam-reminder" data-i18n="examOralReminder">✦ sujet → idée → exemples → échange</div>
+              <div class="exam-card-cta" aria-hidden="true"><span data-i18n="examOpen">Voir le plan détaillé</span><span>↗</span></div>
+              <button class="exam-card-open" data-method="oral-presentation" data-i18n-aria="examOpen" type="button"></button>
+            </article>
+          </div>
+          <p class="exam-footnote"><span aria-hidden="true">🌟</span> <span data-i18n="examFootnote">Petit rappel : les formats et consignes peuvent varier. Le sujet et les indications de ton professeur passent toujours en premier.</span></p>
+          <section class="coefficient-board" aria-labelledby="coefficient-heading">
+            <div class="coefficient-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="coefficientEyebrow">BACCALAURÉAT · SESSION 2027</span></div>
+                <h3 id="coefficient-heading" data-i18n="coefficientTitle">Les coefficients en un coup d’œil</h3>
+                <p data-i18n="coefficientIntro">Une vue claire de la répartition des coefficients du Bac général et des épreuves spécifiques Bachibac.</p>
+              </div>
+              <span class="coefficient-session" id="coefficient-session"></span>
+            </div>
+            <div class="coefficient-content" id="coefficient-content" aria-live="polite"></div>
+            <p class="coefficient-note" data-i18n="coefficientNote">Les sous-totaux sont recalculés à partir des coefficients détaillés. Vérifie les règles officielles de ta session.</p>
+          </section>
+          <section class="practice-section" id="annales">
+            <div class="practice-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="practiceEyebrow">S'ENTRAÎNER POUR DE VRAI</span></div>
+                <h2 data-i18n-html="practiceTitle">Annales &amp;<br /><span>bac blanc.</span></h2>
+              </div>
+              <p data-i18n="practiceIntro">Les sujets officiels sont clairement distingués des exercices originaux. Entraîne-toi sur les quatre formats, puis vérifie ton raisonnement.</p>
+            </div>
+            <article class="archive-card">
+              <span class="archive-badge" data-i18n="archiveOfficialTitle">Annales officielles</span>
+              <p data-i18n="archiveOfficialText">Sujets écrits de Bachibac publiés par l'Académie de Normandie : littérature et histoire-géographie, classés par session.</p>
+              <a href="https://espagnol.ac-normandie.fr/Sujets-des-epreuves-ecrites-de-Bachibac-Litterature-et-Histoire-Geographie-de" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="archiveOfficialLink">Consulter les sujets officiels</span><span aria-hidden="true">↗</span>
+              </a>
+              <small data-i18n="archiveNotice">Les formats, durées et consignes peuvent évoluer : vérifie toujours la session et les indications de ton professeur.</small>
+            </article>
+            <div class="practice-grid" id="practice-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="gallery-section section-wrap" id="inspirations">
+        <div class="gallery-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="galleryEyebrow">UN PEU D'INSPIRATION</span></div><h2 data-i18n-html="galleryTitle">Des lieux, des voix,<br /><span>des histoires.</span></h2></div>
+          <p data-i18n="galleryIntro">L'histoire se lit aussi dans les paysages et les traces qu'on laisse derrière soi.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-large"><img src="https://images.unsplash.com/photo-1509840841025-9088ba78a826?auto=format&fit=crop&w=1200&q=85" alt="Vue de la Plaza de España à Séville" data-i18n-alt="galleryAltOne" loading="lazy" /><figcaption><span data-i18n="galleryLabelOne">01 / TERRITOIRES</span><strong data-i18n="galleryTitleOne">Sevilla, entre héritage et mouvement</strong></figcaption><span class="gallery-arrow">↗</span></figure>
+          <figure class="gallery-card gallery-small gallery-small-top"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Paysage rural espagnol au coucher du soleil" data-i18n-alt="galleryAltTwo" loading="lazy" /><figcaption><span data-i18n="galleryLabelTwo">02 / GÉOGRAPHIE</span><strong data-i18n="galleryTitleTwo">Lire un paysage</strong></figcaption><span class="gallery-arrow">↗</span></figure>
+          <figure class="gallery-card gallery-small gallery-small-bottom"><img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=800&q=85" alt="Rue historique dans une ville espagnole" data-i18n-alt="galleryAltThree" loading="lazy" /><figcaption><span data-i18n="galleryLabelThree">03 / MÉMOIRES</span><strong data-i18n="galleryTitleThree">Les murs se souviennent</strong></figcaption><span class="gallery-arrow">↗</span></figure>
+          <div class="gallery-caption"><span class="gallery-caption-star">✳</span><p data-i18n="galleryCaption">Observer, c'est déjà commencer à comprendre.</p><span>CUADERNO VISUAL Nº 01</span></div>
+        </div>
+      </section>
+
+      <section class="about-section" id="apropos">
+        <div class="about-inner section-wrap">
+          <div class="about-mark" aria-hidden="true"><span>R</span><i>✳</i><span>B</span></div>
+          <div class="about-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span data-i18n="aboutEyebrow">POUR LE PARCOURS BACHIBAC</span></div><h2 data-i18n-html="aboutTitle">Deux langues.<br /><span>Un même élan.</span></h2><p data-i18n="aboutDescription">Revision Bachi est un espace de révision pensé pour les élèves de Terminale Bachibac. Des repères accessibles pour naviguer entre les programmes français et espagnols, gagner en confiance et avancer à ton rythme.</p><p class="about-small" data-i18n="aboutDisclaimer">Un support de révision, pas un remplacement de tes cours : vérifie toujours les consignes et les œuvres données par ton professeur.</p></div>
+          <a class="about-link" href="#fiches"><span data-i18n="backToSheets">À toi de jouer</span><span>↗</span></a>
+        </div>
+      </section>
+      <section class="detail-page" id="detail-view" aria-live="polite" hidden>
+        <div class="detail-wrap" id="detail-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#accueil"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>revision<span class="brand-accent">bachi</span></span></a>
+      <p data-i18n="footerLine">Fait avec soin pour celles et ceux qui avancent entre deux cultures.</p>
+      <div class="footer-end"><span>FR <span class="stat-arrow">↔</span> ES</span><a href="#accueil" data-i18n="backTop">Retour en haut ↑</a></div>
+    </footer>
+
+  </body>
+</html>
