@@ -1,5 +1,7 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: maelleejreboul-hub/bachi
+  branch: main
 
 locale: fr
 media_folder: "assets/uploads"
