@@ -2,7 +2,7 @@
 titre: Quiz — L'Espagne en transition
 description: Sept questions pour vérifier les grandes étapes de la Transition (1975-1982).
 fiche: histoire/transicion
-ordre: 1
+ordre: 2
 ---
 
 ## En quelle année Franco meurt-il ?

@@ -1,8 +1,8 @@
 ---
 titre_fr: Histoire
 titre_es: Historia
-description_fr: L'Espagne et le monde au XXe siècle, de la guerre civile à la démocratie.
-description_es: España y el mundo en el siglo XX, de la guerra civil a la democracia.
+description_fr: L'Espagne, la France et le monde de 1936 à nos jours : guerres, blocs, décolonisations et démocraties.
+description_es: España, Francia y el mundo desde 1936 hasta hoy: guerras, bloques, descolonizaciones y democracias.
 matiere: histoire
 ordre: 1
 ---

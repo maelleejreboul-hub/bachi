@@ -1,8 +1,7 @@
 ---
 titre: España en transición
 sous_titre: De la dictadura a la democracia (1975-1982)
-numero: 04
-ordre: 1
+ordre: 7
 etiquettes: [Transición, Constitución de 1978, Monarquía parlamentaria]
 resume: Entre la muerte de Franco y la victoria socialista de 1982, España pasa de una dictadura a una democracia mediante la negociación más que mediante la ruptura.
 quiz: histoire/transicion

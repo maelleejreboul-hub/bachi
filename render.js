@@ -209,11 +209,14 @@ function prettify(folderName) {
 
 /** Markdown → plain text, for <title>, breadcrumbs and other places that cannot hold markup. */
 function plain(markdown) {
+  const blanks = [];
   return String(markdown ?? "")
+    .replace(/_{3,}/g, (run) => `\u0000${blanks.push(run) - 1}\u0000`)
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\*\*|__|==|~~|`/g, "")
     .replace(/(^|[^\p{L}\d])[*_](?=\S)(.*?\S)[*_](?![\p{L}\d])/gu, "$1$2")
     .replace(/\\(.)/g, "$1")
+    .replace(/\u0000(\d+)\u0000/g, (_, index) => blanks[Number(index)])
     .trim();
 }
 
@@ -484,6 +487,8 @@ function renderInline(source, ctx) {
   let text = String(source);
 
   text = text.replace(/\\([\\`*_{}[\]()#+\-.!|=>~:])/g, (_, char) => keep(escapeHtml(char)));
+  // A run of three or more underscores is a blank to fill in (« La puerta ___ abierta »), not emphasis.
+  text = text.replace(/_{3,}/g, (run) => keep(run));
   text = text.replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, (_, __, code) => keep(`<code>${escapeHtml(code.trim())}</code>`));
   text = text.replace(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"([^"]*)")?\s*\)/g, (_, alt, url, title) =>
     keep(`<img src="${escapeHtml(ctx.url(url, "image"))}" alt="${escapeHtml(alt)}"${title ? ` title="${escapeHtml(title)}"` : ""} loading="lazy" />`));

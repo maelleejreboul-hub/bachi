@@ -1,10 +1,10 @@
 ---
 titre: L'État des autonomies
 sous_titre: Un pays, dix-sept communautés
-numero: 09
-ordre: 1
+ordre: 10
 etiquettes: [Autonomies, Décentralisation, Catalogne]
 resume: Depuis la Constitution de 1978, l'Espagne est un État très décentralisé, organisé en communautés autonomes aux pouvoirs étendus mais inégaux.
+quiz: geographie/grands-reperes
 ---
 
 ## Une organisation territoriale originale

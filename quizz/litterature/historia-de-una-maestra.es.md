@@ -2,7 +2,7 @@
 titre: Quiz — Historia de una maestra
 description: Comprueba tus conocimientos sobre la novela de Josefina Aldecoa antes del ensayo o del oral.
 fiche: litterature/historia-de-una-maestra/panorama
-ordre: 1
+ordre: 3
 ---
 
 Lee bien cada pregunta: algunas tienen **varias** respuestas correctas.

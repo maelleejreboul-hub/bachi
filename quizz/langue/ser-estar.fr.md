@@ -2,7 +2,7 @@
 titre: Quiz — Ser ou estar ?
 description: Huit phrases à compléter pour ne plus hésiter entre ser et estar.
 melanger: oui
-ordre: 1
+ordre: 2
 ---
 
 Rappel : **ser** sert à définir (identité, métier, caractéristique, heure, événement, voix passive), **estar** à situer (lieu, état, résultat, *estar* + gérondif).
