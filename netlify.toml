@@ -1,3 +1,9 @@
+# Generates the study sheets and quizzes (fiches/, quizz/) into pages/.
+# No dependencies to install: render.js only uses Node's standard library.
+[build]
+  command = "node render.js"
+  publish = "."
+
 [[redirects]]
   from = "/admin"
   to = "/admin/"
