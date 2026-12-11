@@ -2,7 +2,7 @@ backend:
   name: github
   repo: maelleejreboul-hub/bachi
   branch: main
-  base_url: [https://repasar-bachibac.netlify.app](https://repasar-bachibac.netlify.app)
+  base_url: https://repasar-bachibac.netlify.app
   auth_endpoint: auth
 
 locale: fr
