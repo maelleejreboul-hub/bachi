@@ -1,29 +1,3 @@
 {
-  "quizzes": [
-    {
-      "id": "quiz-history-1945",
-      "subject": "history",
-      "title": {
-        "fr": "Quiz — Le monde en 1945",
-        "es": "Quiz — El mundo en 1945"
-      },
-      "questions": [
-        {
-          "question": {
-            "fr": "En quelle année l'ONU a-t-elle été fondée ?",
-            "es": "¿En qué año se fundó la ONU?"
-          },
-          "options": [
-            { "text": "1945", "correct": true },
-            { "text": "1919", "correct": false },
-            { "text": "1950", "correct": false }
-          ],
-          "explanation": {
-            "fr": "L'ONU a été créée en 1945 après la Seconde Guerre mondiale.",
-            "es": "La ONU fue creada en 1945 tras la Segunda Guerra Mundial."
-          }
-        }
-      ]
-    }
-  ]
+  "quizzes": []
 }

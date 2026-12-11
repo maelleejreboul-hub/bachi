@@ -822,7 +822,7 @@ const translations = {
     coefficientGroupContinuous: "Contrôle continu",
     coefficientGroupAnticipated: "Épreuve anticipée",
     coefficientNote: "Les sous-totaux sont recalculés à partir des coefficients détaillés. Vérifie les règles officielles de ta session.",
-    contentLoadError: "Les ajouts éditables ne peuvent pas être chargés ici. Ouvre le site publié sur Netlify pour voir les dernières fiches et le graphique.",
+    contentLoadError: "Les ajouts éditables ne peuvent pas être chargés ici. Ouvre le site publié (maelleejreboul-hub.github.io/bachi) pour voir les dernières fiches et le graphique.",
     contentInvalidError: "Le fichier de contenus en ligne est invalide. Les fiches principales restent disponibles, mais les ajouts ne sont pas affichés.",
     practiceEyebrow: "S'ENTRAÎNER POUR DE VRAI", practiceTitle: "Annales &amp;<br /><span>bac blanc.</span>",
     practiceIntro: "Les sujets officiels sont clairement distingués des exercices originaux. Entraîne-toi sur les quatre formats, puis vérifie ton raisonnement.",
@@ -965,7 +965,7 @@ const translations = {
     coefficientGroupContinuous: "Evaluación continua",
     coefficientGroupAnticipated: "Prueba anticipada",
     coefficientNote: "Los subtotales se recalculan a partir de los coeficientes detallados. Comprueba las normas oficiales de tu convocatoria.",
-    contentLoadError: "No se pueden cargar aquí los contenidos editables. Abre el sitio publicado en Netlify para ver las últimas fichas y el gráfico.",
+    contentLoadError: "No se pueden cargar aquí los contenidos editables. Abre el sitio publicado (maelleejreboul-hub.github.io/bachi) para ver las últimas fichas y el gráfico.",
     contentInvalidError: "El archivo de contenidos en línea no es válido. Las fichas principales siguen disponibles, pero no se muestran los añadidos.",
     practiceEyebrow: "PRACTICAR EN SERIO", practiceTitle: "Exámenes pasados &amp;<br /><span>simulacros.</span>",
     practiceIntro: "Los exámenes oficiales se distinguen claramente de los ejercicios originales. Practica los cuatro formatos y comprueba tu razonamiento.",
@@ -2127,6 +2127,11 @@ function chooseQuizQuestion(quiz, previousQuestionIndex = -1, masteredQuestionIn
   return weightedCandidates[weightedCandidates.length - 1].index;
 }
 
+// A quiz with fewer questions than a full session asks each of them once.
+function quizSessionLength(quiz) {
+  return Math.min(QUIZ_QUESTIONS_PER_SESSION, quiz.questions.length);
+}
+
 function createQuizSession(quiz) {
   return {
     started: true,
@@ -2177,16 +2182,22 @@ function setLanguage(nextLanguage) {
   });
   document.querySelector("#language-switch").setAttribute("aria-label", language === "fr" ? "Cambiar idioma a español" : "Changer la langue en français");
   document.querySelector("#menu-toggle").setAttribute("aria-label", t("menuOpen"));
-  renderSheets();
-  renderGrammarCards();
-  renderPracticeCards();
-  renderQuizzes();
-  renderProgress();
-  renderCoefficients();
-  renderRoute();
+  renderAll();
   if (contentLoadErrorKey) {
     document.querySelector("#content-load-error").textContent = t(contentLoadErrorKey);
   }
+}
+
+// Each section renders on its own, so a problem in one (for instance a
+// malformed content entry) cannot stop the others from switching language.
+function renderAll() {
+  [renderSheets, renderGrammarCards, renderPracticeCards, renderQuizzes, renderProgress, renderCoefficients, renderRoute].forEach((render) => {
+    try {
+      render();
+    } catch (error) {
+      console.error(`Revision Bachi: ${render.name} failed.`, error);
+    }
+  });
 }
 
 function getSearchText(sheet) {
@@ -2231,6 +2242,7 @@ function renderSheets() {
     const countLabel = button.querySelector("span");
     if (countLabel && Number.isInteger(count)) countLabel.textContent = String(count);
   });
+  document.querySelector("#stat-sheet-count").textContent = String(sheets.length);
   document.querySelector("#no-results").hidden = filtered.length !== 0;
   grid.hidden = filtered.length === 0;
   observeScrollReveals(grid);
@@ -2268,19 +2280,21 @@ function renderPracticeCards() {
 function renderQuizzes() {
   quizGrid.innerHTML = quizzes.map((quiz, index) => {
     const state = quizStates.get(quiz.id) || { started: false, index: 0, score: 0, answered: false, complete: false };
-    const header = `<div class="quiz-card-heading"><span class="quiz-index">${String(index + 1).padStart(2, "0")}</span><div><h3>${escapeHtml(quiz.title[language])}</h3><p>${escapeHtml(quiz.description[language])}</p></div></div>`;
+    const sessionLength = quizSessionLength(quiz);
+    const description = quiz.description[language];
+    const header = `<div class="quiz-card-heading"><span class="quiz-index">${String(index + 1).padStart(2, "0")}</span><div><h3>${escapeHtml(quiz.title[language])}</h3>${description ? `<p>${escapeHtml(description)}</p>` : ""}</div></div>`;
 
     if (!state.started) {
       return `<article class="quiz-card" data-quiz-id="${quiz.id}" style="--reveal-delay:${index * 65}ms">
         ${header}
-        <div class="quiz-card-footer"><span>${QUIZ_QUESTIONS_PER_SESSION} ${language === "fr" ? "questions" : "preguntas"}</span><button class="quiz-action" type="button" data-quiz-start="${quiz.id}">${t("quizStart")} <span aria-hidden="true">↗</span></button></div>
+        <div class="quiz-card-footer"><span>${sessionLength} ${language === "fr" ? "question" : "pregunta"}${sessionLength > 1 ? "s" : ""}</span><button class="quiz-action" type="button" data-quiz-start="${quiz.id}">${t("quizStart")} <span aria-hidden="true">↗</span></button></div>
       </article>`;
     }
 
     if (state.complete) {
       return `<article class="quiz-card quiz-card-result" data-quiz-id="${quiz.id}" style="--reveal-delay:${index * 65}ms" aria-live="polite">
         ${header}
-        <div class="quiz-result"><span class="quiz-result-label">${t("quizResult")}</span><strong>${state.score}<span> / ${QUIZ_QUESTIONS_PER_SESSION}</span></strong><p>${t("quizScore")}</p></div>
+        <div class="quiz-result"><span class="quiz-result-label">${t("quizResult")}</span><strong>${state.score}<span> / ${sessionLength}</span></strong><p>${t("quizScore")}</p></div>
         <button class="quiz-action" type="button" data-quiz-retry="${quiz.id}">${t("quizRetry")} <span aria-hidden="true">↻</span></button>
       </article>`;
     }
@@ -2288,8 +2302,8 @@ function renderQuizzes() {
     const question = quiz.questions[state.currentQuestionIndex];
     return `<article class="quiz-card quiz-card-active" data-quiz-id="${quiz.id}" style="--reveal-delay:${index * 65}ms" aria-live="polite">
       ${header}
-      <div class="quiz-progress-copy"><span>${t("quizQuestion")} ${state.index + 1} / ${QUIZ_QUESTIONS_PER_SESSION}</span><span>${state.score} ${language === "fr" ? "point(s)" : "punto(s)"}</span></div>
-      <div class="quiz-progress-track"><span style="width:${((state.index + 1) / QUIZ_QUESTIONS_PER_SESSION) * 100}%"></span></div>
+      <div class="quiz-progress-copy"><span>${t("quizQuestion")} ${state.index + 1} / ${sessionLength}</span><span>${state.score} ${language === "fr" ? "point(s)" : "punto(s)"}</span></div>
+      <div class="quiz-progress-track"><span style="width:${((state.index + 1) / sessionLength) * 100}%"></span></div>
       <p class="quiz-prompt">${escapeHtml(question.prompt[language])}</p>
       <div class="quiz-choices">${question.choices.map((choice, choiceIndex) => {
         const isCorrect = state.answered && choiceIndex === question.answer;
@@ -2297,8 +2311,8 @@ function renderQuizzes() {
         const stateClass = isCorrect ? " is-correct" : isIncorrect ? " is-incorrect" : "";
         return `<button class="quiz-choice${stateClass}" type="button" data-quiz-choice="${choiceIndex}" aria-pressed="${state.selectedChoice === choiceIndex}" ${state.answered ? "disabled" : ""}><span class="quiz-choice-letter">${String.fromCharCode(65 + choiceIndex)}</span><span>${escapeHtml(choice[language])}</span></button>`;
       }).join("")}</div>
-      ${state.answered ? `<p class="quiz-feedback ${state.selectedChoice === question.answer ? "is-correct" : "is-incorrect"}" role="status"><strong>${state.selectedChoice === question.answer ? t("quizCorrect") : t("quizIncorrect")}</strong> <span>${t("quizExplanation")} : ${escapeHtml(question.explanation[language])}</span></p>
-      <button class="quiz-action quiz-next" type="button" data-quiz-next="${quiz.id}">${state.index === QUIZ_QUESTIONS_PER_SESSION - 1 ? t("quizFinish") : t("quizNext")} <span aria-hidden="true">→</span></button>` : ""}
+      ${state.answered ? `<p class="quiz-feedback ${state.selectedChoice === question.answer ? "is-correct" : "is-incorrect"}" role="status"><strong>${state.selectedChoice === question.answer ? t("quizCorrect") : t("quizIncorrect")}</strong>${question.explanation[language] ? ` <span>${t("quizExplanation")} : ${escapeHtml(question.explanation[language])}</span>` : ""}</p>
+      <button class="quiz-action quiz-next" type="button" data-quiz-next="${quiz.id}">${state.index === sessionLength - 1 ? t("quizFinish") : t("quizNext")} <span aria-hidden="true">→</span></button>` : ""}
     </article>`;
   }).join("");
   observeScrollReveals(quizGrid);
@@ -2485,27 +2499,236 @@ function validateEditableContent(data) {
   return { session: data.session.trim(), items, addedSheets, sheetAdditions };
 }
 
-function ensureBilingual(item) {
-  const editLang = item.editLang || "fr";
-  const otherLang = editLang === "fr" ? "es" : "fr";
+// Content added in content/*.json arrives in several shapes: the shape of the
+// built-in data above, a nested bilingual shape ({ title: { fr, es } } inside
+// "content", quiz answers as { options: [{ text, correct }] }) and the flat,
+// one-language shape written by the admin form. The normalize*Entry functions
+// turn an entry into exactly the shape the render functions read, or return
+// null when it cannot be shown, so one incomplete entry never breaks the page.
+const CONTENT_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-  function fill(field) {
-    if (!item[field]) return;
-    if (typeof item[field] === "string") {
-      item[field] = { fr: editLang === "fr" ? item[field] : "", es: editLang === "es" ? item[field] : "" };
-    } else if (item[field] && typeof item[field] === "object" && !Array.isArray(item[field])) {
-      if (!item[field].fr && item[field].es) item[field].fr = item[field].es;
-      if (!item[field].es && item[field].fr) item[field].es = item[field].fr;
-    }
+function isContentId(id) {
+  return typeof id === "string" && CONTENT_ID_PATTERN.test(id);
+}
+
+// A plain string (admin form) is shown in both languages: better than a blank
+// title on the other language's page.
+function localized(value) {
+  if (typeof value === "string") return { fr: value.trim(), es: value.trim() };
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const fr = typeof value.fr === "string" ? value.fr.trim() : "";
+    const es = typeof value.es === "string" ? value.es.trim() : "";
+    return { fr: fr || es, es: es || fr };
+  }
+  return { fr: "", es: "" };
+}
+
+function stringList(value) {
+  return (Array.isArray(value) ? value : [])
+    .filter((item) => typeof item === "string" && item.trim())
+    .map((item) => item.trim());
+}
+
+function localizedList(value) {
+  if (Array.isArray(value)) {
+    const list = stringList(value);
+    return { fr: list, es: [...list] };
+  }
+  if (value && typeof value === "object") {
+    const fr = stringList(value.fr);
+    const es = stringList(value.es);
+    return { fr: fr.length ? fr : es, es: es.length ? es : fr };
+  }
+  return { fr: [], es: [] };
+}
+
+function objectList(value, keys) {
+  return (Array.isArray(value) ? value : [])
+    .filter((item) => item && typeof item === "object")
+    .map((item) => Object.fromEntries(keys.map((key) => [key, typeof item[key] === "string" ? item[key] : ""])));
+}
+
+function normalizeSheetEntry(raw) {
+  if (!raw || !isContentId(raw.id) || !["history", "geography", "literature"].includes(raw.subject)) return null;
+  const title = localized(raw.title);
+  if (!title.fr) return null;
+  const sheet = {
+    id: raw.id,
+    subject: raw.subject,
+    number: typeof raw.number === "string" ? raw.number : "",
+    title,
+    subtitle: localized(raw.subtitle),
+    tags: localizedList(raw.tags),
+    lead: localized(raw.lead),
+    facts: localizedList(raw.facts),
+    dates: (Array.isArray(raw.dates) ? raw.dates : [])
+      .filter((item) => item && typeof item.date === "string" && item.date.trim())
+      .map((item) => ({ date: item.date.trim(), ...localized({ fr: item.fr, es: item.es }) }))
+      .filter((item) => item.fr),
+    takeaway: localized(raw.takeaway),
+    question: localized(raw.question),
+    answer: localized(raw.answer)
+  };
+  if (raw.extraFacts) sheet.extraFacts = localizedList(raw.extraFacts);
+  return sheet;
+}
+
+function normalizeGrammarDetails(raw, lang) {
+  // Built-in shape: content.fr and content.es each hold one language.
+  // Otherwise the fields are bilingual, inside "content" or at the top level.
+  const perLanguage = raw.content && raw.content.fr && typeof raw.content.fr === "object";
+  const source = perLanguage ? raw.content[lang] || raw.content.fr : raw.content || raw;
+  const pick = (value) => localized(value)[lang];
+  const details = { title: pick(source.title), short: pick(source.short), intro: pick(source.intro) };
+  if (!details.title) return null;
+
+  if (raw.category === "vocabulary") {
+    details.groups = (Array.isArray(source.groups) ? source.groups : []).map((group) => ({
+      title: pick(group && group.title),
+      items: (group && Array.isArray(group.items) ? group.items : []).map((item) => {
+        const fields = Array.isArray(item) ? item
+          : item && typeof item === "object"
+            ? [item.term, pick(item.meaning), item.example, Array.isArray(item.alternatives) ? item.alternatives.join(", ") : item.alternatives]
+            : [];
+        return [0, 1, 2, 3].map((index) => typeof fields[index] === "string" ? fields[index] : "");
+      }).filter((item) => item[0])
+    })).filter((group) => group.items.length);
+    return details;
   }
 
-  fill("title");
-  fill("subtitle");
-  fill("lead");
-  fill("takeaway");
-  fill("question");
-  fill("answer");
-  fill("summary");
+  // A verb-tense sheet needs its uses and conjugation table, in the built-in shape.
+  const table = source.table;
+  if (!Array.isArray(source.uses) || !table || !Array.isArray(table.headers) || !Array.isArray(table.rows)) return null;
+  return {
+    ...source,
+    ...details,
+    example: pick(source.example),
+    formTitle: pick(source.formTitle),
+    extra: pick(source.extra),
+    irregularTitle: pick(source.irregularTitle),
+    irregular: stringList(source.irregular)
+  };
+}
+
+function normalizeGrammarEntry(raw) {
+  if (!raw || !isContentId(raw.id) || !["vocabulary", "tense"].includes(raw.category)) return null;
+  const content = {};
+  for (const lang of ["fr", "es"]) {
+    content[lang] = normalizeGrammarDetails(raw, lang);
+    if (!content[lang]) return null;
+  }
+  const icon = typeof raw.icon === "string" && raw.icon.trim() ? raw.icon.trim() : "📚";
+  return { id: raw.id, category: raw.category, icon, content };
+}
+
+function normalizeWorkEntry(raw) {
+  if (!raw || !isContentId(raw.id)) return null;
+  const details = {};
+  for (const lang of ["fr", "es"]) {
+    const source = raw.details && typeof raw.details === "object"
+      ? raw.details[lang] || raw.details.fr || raw.details.es || {}
+      : raw;
+    const pick = (value, fallback) => localized(value)[lang] || localized(fallback)[lang];
+    const title = pick(source.title, raw.title);
+    if (!title) return null;
+    details[lang] = {
+      title,
+      author: pick(source.author, raw.author),
+      category: pick(source.category),
+      summary: pick(source.summary, raw.summary),
+      authorBio: pick(source.authorBio),
+      charactersTitle: pick(source.charactersTitle) || (lang === "fr" ? "Personnages" : "Personajes"),
+      characters: stringList(source.characters),
+      themes: stringList(source.themes),
+      keyIdeas: stringList(source.keyIdeas),
+      readingPath: objectList(source.readingPath, ["title", "summary"]),
+      passages: objectList(source.passages, ["title", "cue"])
+    };
+  }
+  return { id: raw.id, details };
+}
+
+function normalizeQuizQuestion(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const prompt = localized(raw.prompt !== undefined ? raw.prompt : raw.question);
+  let choices;
+  let answer;
+  if (Array.isArray(raw.choices)) {
+    choices = raw.choices.map(localized);
+    answer = raw.answer;
+  } else if (Array.isArray(raw.options)) {
+    choices = raw.options.map((option) => localized(option && typeof option === "object" ? option.text : option));
+    const correct = raw.options.flatMap((option, index) => (option && option.correct === true ? [index] : []));
+    answer = correct.length === 1 ? correct[0] : -1;
+  } else {
+    return null;
+  }
+  if (!prompt.fr || choices.length < 2 || choices.some((choice) => !choice.fr) ||
+      !Number.isInteger(answer) || answer < 0 || answer >= choices.length) {
+    return null;
+  }
+  return { prompt, choices, answer, explanation: localized(raw.explanation) };
+}
+
+function normalizeQuizEntry(raw) {
+  if (!raw || !isContentId(raw.id)) return null;
+  const title = localized(raw.title);
+  if (!title.fr) return null;
+  const rawQuestions = Array.isArray(raw.questions) ? raw.questions : [];
+  const questions = rawQuestions.map(normalizeQuizQuestion).filter(Boolean);
+  if (questions.length < rawQuestions.length) {
+    console.warn(`Revision Bachi: ${rawQuestions.length - questions.length} question(s) of quiz "${raw.id}" are incomplete (a prompt, at least two answers and exactly one correct answer are needed) and are not shown.`);
+  }
+  if (!questions.length) return null;
+  return { id: raw.id, title, description: localized(raw.description), questions };
+}
+
+const EDITABLE_CONTENT_FILES = [
+  { file: "sheets.json", key: "sheets", target: sheets, normalize: normalizeSheetEntry },
+  { file: "grammar.json", key: "sheets", target: grammarSheets, normalize: normalizeGrammarEntry },
+  { file: "works.json", key: "works", target: literaryWorks, normalize: normalizeWorkEntry },
+  { file: "quizzes.json", key: "quizzes", target: quizzes, normalize: normalizeQuizEntry }
+];
+
+function addContentEntries({ file, key, target, normalize }, data) {
+  if (!data || !Array.isArray(data[key])) throw new Error(`content/${file} has no "${key}" list.`);
+  const knownIds = new Set(target.map((entry) => entry.id));
+  data[key].forEach((raw, index) => {
+    const entry = normalize(raw);
+    if (!entry) {
+      console.warn(`Revision Bachi: entry ${index + 1} of content/${file} is incomplete and is not shown.`, raw);
+      return;
+    }
+    if (knownIds.has(entry.id)) {
+      console.warn(`Revision Bachi: "${entry.id}" in content/${file} already exists on the site; the built-in version is kept.`);
+      return;
+    }
+    knownIds.add(entry.id);
+    target.push(entry);
+  });
+}
+
+function applySiteContent(data) {
+  const content = validateEditableContent(data);
+  const allSheets = [...sheets, ...content.addedSheets];
+  content.sheetAdditions.forEach((addition) => {
+    const sheet = allSheets.find((item) => item.id === addition.sheetId);
+    const existingFacts = sheet.extraFacts || { fr: [], es: [] };
+    sheet.extraFacts = {
+      fr: [...existingFacts.fr, ...addition.extraFacts.fr],
+      es: [...existingFacts.es, ...addition.extraFacts.es]
+    };
+    sheet.dates.push(...addition.dates);
+  });
+  sheets.push(...content.addedSheets);
+  coefficientData = { session: content.session, items: content.items };
+}
+
+async function fetchContentFile(file) {
+  const response = await fetch(`./content/${file}`, { cache: "no-store" });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`content/${file}: request failed with status ${response.status}.`);
+  return response.json();
 }
 
 async function loadEditableContent() {
@@ -2517,56 +2740,29 @@ async function loadEditableContent() {
     return;
   }
 
-  try {
-
-    const sheetsResponse = await fetch("./content/sheets.json", { cache: "no-store" });
-    if (sheetsResponse.ok) {
-      const sheetsData = await sheetsResponse.json();
-      if (sheetsData.sheets) {
-        sheetsData.sheets.forEach(s => ensureBilingual(s));
-        sheets.push(...sheetsData.sheets);
-      }
+  const sources = [
+    { file: "site-content.json", apply: applySiteContent },
+    ...EDITABLE_CONTENT_FILES.map((source) => ({ file: source.file, apply: (data) => addContentEntries(source, data) }))
+  ];
+  // Download in parallel, then apply in a fixed order: site-content.json can add
+  // sheets, and sheets.json must see them to skip duplicates. Each file is applied
+  // on its own, so one broken file does not hide the others.
+  const downloads = await Promise.allSettled(sources.map((source) => fetchContentFile(source.file)));
+  let failed = false;
+  sources.forEach((source, index) => {
+    try {
+      if (downloads[index].status === "rejected") throw downloads[index].reason;
+      if (downloads[index].value !== null) source.apply(downloads[index].value);
+    } catch (error) {
+      failed = true;
+      console.error(`Could not load editable Revision Bachi content from content/${source.file}.`, error);
     }
+  });
 
-    const grammarResponse = await fetch("./content/grammar.json", { cache: "no-store" });
-    if (grammarResponse.ok) {
-      const grammarData = await grammarResponse.json();
-      if (grammarData.sheets) {
-        grammarData.sheets.forEach(s => ensureBilingual(s));
-        grammarSheets.push(...grammarData.sheets);
-      }
-    }
-
-    const worksResponse = await fetch("./content/works.json", { cache: "no-store" });
-    if (worksResponse.ok) {
-      const worksData = await worksResponse.json();
-      if (worksData.works) {
-        worksData.works.forEach(w => ensureBilingual(w));
-        literaryWorks.push(...worksData.works);
-      }
-    }
-
-    const quizzesResponse = await fetch("./content/quizzes.json", { cache: "no-store" });
-    if (quizzesResponse.ok) {
-      const quizzesData = await quizzesResponse.json();
-      if (quizzesData.quizzes) {
-        quizzesData.quizzes.forEach(q => ensureBilingual(q));
-        quizzes.push(...quizzesData.quizzes);
-      }
-    }
-    contentLoadErrorKey = "";
-    status.hidden = true;
-    status.textContent = "";
-    renderSheets();
-    renderProgress();
-    renderGrammarCards();
-    renderRoute();
-  } catch (error) {
-    console.error("Could not load editable Revision Bachi content.", error);
-    contentLoadErrorKey = "contentInvalidError";
-    status.hidden = false;
-    status.textContent = t(contentLoadErrorKey);
-  }
+  contentLoadErrorKey = failed ? "contentInvalidError" : "";
+  status.hidden = !failed;
+  status.textContent = failed ? t(contentLoadErrorKey) : "";
+  renderAll();
 }
 
 function escapeHtml(value) {
@@ -2577,7 +2773,7 @@ function escapeHtml(value) {
 
 function getSheetFlashcards(sheet) {
   return [
-    { question: text(sheet.question), answer: text(sheet.answer) },
+    ...(text(sheet.question) ? [{ question: text(sheet.question), answer: text(sheet.answer) }] : []),
     ...sheet.dates.map((item) => ({
       question: t("flashcardDatePrompt").replace("{date}", item.date),
       answer: item[language]
@@ -2595,6 +2791,10 @@ function renderFlashcard(sheet) {
   if (!host) return;
   const cards = getSheetFlashcards(sheet);
   const current = cards[activeFlashcardIndex];
+  if (!current) {
+    host.innerHTML = "";
+    return;
+  }
   host.innerHTML = `<div class="detail-flashcard${flashcardRevealed ? "" : " is-hidden"}" id="detail-flashcard">
       <span class="detail-label">${t("flashcardCounter")} ${activeFlashcardIndex + 1} / ${cards.length}</span>
       <p>${escapeHtml(current.question)}</p>
@@ -2927,14 +3127,20 @@ document.querySelector("#language-switch").addEventListener("click", () => setLa
 document.querySelectorAll(".filter-chip").forEach((button) => {
   button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
-    document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("is-active", chip === button));
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.classList.toggle("is-active", chip === button);
+      chip.setAttribute("aria-pressed", String(chip === button));
+    });
     renderSheets();
   });
 });
 document.querySelectorAll(".grammar-filter").forEach((button) => {
   button.addEventListener("click", () => {
     activeGrammarFilter = button.dataset.grammarFilter;
-    document.querySelectorAll(".grammar-filter").forEach((chip) => chip.classList.toggle("is-active", chip === button));
+    document.querySelectorAll(".grammar-filter").forEach((chip) => {
+      chip.classList.toggle("is-active", chip === button);
+      chip.setAttribute("aria-pressed", String(chip === button));
+    });
     renderGrammarCards();
   });
 });
@@ -2992,7 +3198,7 @@ quizGrid.addEventListener("click", (event) => {
       }
       focusSelector = "[data-quiz-next]";
     } else if (nextButton && state.answered) {
-      if (state.index === QUIZ_QUESTIONS_PER_SESSION - 1) state.complete = true;
+      if (state.index === quizSessionLength(quiz) - 1) state.complete = true;
       else {
         state.index += 1;
         state.currentQuestionIndex = chooseQuizQuestion(quiz, state.currentQuestionIndex, state.masteredQuestionIndices);

@@ -16,7 +16,7 @@
  * Usage:  node render.js          build into pages/
  *         node render.js --check  validate the sources without writing anything
  *
- * No dependencies: Node's standard library only, so Netlify can run it as is.
+ * No dependencies: Node's standard library only, so the GitHub Pages workflow (.github/workflows/pages.yml) can run it as is.
  * Any error (missing title, quiz question without a correct answer, link to a
  * file that does not exist…) fails the build, so a broken page never goes live.
  */
