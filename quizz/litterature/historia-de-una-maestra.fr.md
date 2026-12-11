@@ -2,7 +2,7 @@
 titre: Quiz — Historia de una maestra
 description: Vérifie tes repères sur le roman de Josefina Aldecoa avant l'essai ou l'oral.
 fiche: litterature/historia-de-una-maestra/panorama
-ordre: 1
+ordre: 3
 ---
 
 Lis bien chaque question : certaines ont **plusieurs** bonnes réponses.

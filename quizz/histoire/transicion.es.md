@@ -2,7 +2,7 @@
 titre: Quiz — España en transición
 description: Siete preguntas para comprobar las grandes etapas de la Transición (1975-1982).
 fiche: histoire/transicion
-ordre: 1
+ordre: 2
 ---
 
 ## ¿En qué año muere Franco?

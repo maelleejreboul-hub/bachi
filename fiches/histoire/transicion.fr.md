@@ -1,8 +1,7 @@
 ---
 titre: L'Espagne en transition
 sous_titre: De la dictature à la démocratie (1975-1982)
-numero: 04
-ordre: 1
+ordre: 7
 etiquettes: [Transition, Constitution de 1978, Monarchie parlementaire]
 resume: Entre la mort de Franco et la victoire socialiste de 1982, l'Espagne passe d'une dictature à une démocratie par la négociation plutôt que par la rupture.
 quiz: histoire/transicion

@@ -1,8 +1,8 @@
 ---
 titre_fr: Littérature
 titre_es: Literatura
-description_fr: Les œuvres au programme, leurs contextes et les méthodes d'analyse.
-description_es: Las obras del programa, sus contextos y los métodos de análisis.
+description_fr: Les courants littéraires, les œuvres au programme et les méthodes d'analyse.
+description_es: Las corrientes literarias, las obras del programa y los métodos de análisis.
 matiere: litterature
 ordre: 3
 ---

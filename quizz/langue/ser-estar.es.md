@@ -2,7 +2,7 @@
 titre: Quiz — ¿Ser o estar?
 description: Ocho frases para completar y no dudar más entre ser y estar.
 melanger: oui
-ordre: 1
+ordre: 2
 ---
 
 Recuerda: **ser** sirve para definir (identidad, profesión, característica, hora, acontecimiento, voz pasiva) y **estar** para situar (lugar, estado, resultado, *estar* + gerundio).

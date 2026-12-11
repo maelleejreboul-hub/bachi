@@ -1,10 +1,10 @@
 ---
 titre: El Estado de las autonomías
 sous_titre: Un país, diecisiete comunidades
-numero: 09
-ordre: 1
+ordre: 10
 etiquettes: [Autonomías, Descentralización, Cataluña]
 resume: Desde la Constitución de 1978, España es un Estado muy descentralizado, organizado en comunidades autónomas con competencias amplias pero desiguales.
+quiz: geographie/grands-reperes
 ---
 
 ## Una organización territorial original
