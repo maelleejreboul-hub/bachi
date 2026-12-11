@@ -2490,30 +2490,43 @@ async function loadEditableContent() {
   }
 
   try {
-    const response = await fetch("./content/site-content.json", { cache: "no-store" });
-    if (!response.ok) throw new Error(`Content request failed with status ${response.status}.`);
-    const data = validateEditableContent(await response.json());
-    const allSheets = [...sheets, ...data.addedSheets];
+    const siteResponse = await fetch("./content/site-content.json", { cache: "no-store" });
+    if (siteResponse.ok) {
+      const siteData = await siteResponse.json();
+      coefficientData = { session: siteData.session, items: siteData.coefficients };
+    }
 
-    data.sheetAdditions.forEach((addition) => {
-      const sheet = allSheets.find((item) => item.id === addition.sheetId);
-      if (!sheet) throw new Error(`Unknown sheet ID "${addition.sheetId}".`);
-      const existingFacts = sheet.extraFacts || { fr: [], es: [] };
-      sheet.extraFacts = {
-        fr: [...existingFacts.fr, ...addition.extraFacts.fr],
-        es: [...existingFacts.es, ...addition.extraFacts.es]
-      };
-      sheet.dates.push(...addition.dates);
-    });
 
-    sheets.push(...data.addedSheets);
-    coefficientData = { session: data.session, items: data.items };
+    const sheetsResponse = await fetch("./content/sheets.json", { cache: "no-store" });
+    if (sheetsResponse.ok) {
+      const sheetsData = await sheetsResponse.json();
+      if (sheetsData.sheets) sheets.push(...sheetsData.sheets);
+    }
+
+    const grammarResponse = await fetch("./content/grammar.json", { cache: "no-store" });
+    if (grammarResponse.ok) {
+      const grammarData = await grammarResponse.json();
+      if (grammarData.sheets) grammarSheets.push(...grammarData.sheets);
+    }
+
+    const worksResponse = await fetch("./content/works.json", { cache: "no-store" });
+    if (worksResponse.ok) {
+      const worksData = await worksResponse.json();
+      if (worksData.works) literaryWorks.push(...worksData.works);
+    }
+
+    const quizzesResponse = await fetch("./content/quizzes.json", { cache: "no-store" });
+    if (quizzesResponse.ok) {
+      const quizzesData = await quizzesResponse.json();
+      if (quizzesData.quizzes) quizzes.push(...quizzesData.quizzes);
+    }
     contentLoadErrorKey = "";
     status.hidden = true;
     status.textContent = "";
     renderSheets();
     renderProgress();
     renderCoefficients();
+    renderGrammarCards();
     renderRoute();
   } catch (error) {
     console.error("Could not load editable Revision Bachi content.", error);

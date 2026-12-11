@@ -1,0 +1,52 @@
+{
+  "sheets": [
+    {
+      "id": "1945-world",
+      "subject": "history",
+      "number": "01",
+      "title": {
+        "fr": "Le monde en 1945",
+        "es": "El mundo en 1945"
+      },
+      "subtitle": {
+        "fr": "Reconstruire sur les ruines",
+        "es": "Reconstruir sobre las ruinas"
+      },
+      "tags": {
+        "fr": ["Après-guerre", "ONU"],
+        "es": ["Posguerra", "ONU"]
+      },
+      "lead": {
+        "fr": "En 1945, la victoire des Alliés met fin à la Seconde Guerre mondiale, mais laisse un monde profondément bouleversé.",
+        "es": "En 1945, la victoria aliada pone fin a la Segunda Guerra Mundial, pero deja un mundo profundamente transformado."
+      },
+      "facts": {
+        "fr": [
+          "L'Europe et une partie de l'Asie sont dévastées.",
+          "Les États-Unis et l'URSS deviennent les deux superpuissances.",
+          "L'ONU est fondée en 1945 pour maintenir la paix."
+        ],
+        "es": [
+          "Europa y parte de Asia están devastadas.",
+          "Estados Unidos y la URSS se convierten en las dos superpotencias.",
+          "La ONU se funda en 1945 para mantener la paz."
+        ]
+      },
+      "dates": [
+        { "date": "1945", "fr": "fin de la guerre et création de l'ONU", "es": "fin de la guerra y creación de la ONU" }
+      ],
+      "takeaway": {
+        "fr": "L'après-guerre est une rupture et un nouveau départ organisé autour de deux superpuissances.",
+        "es": "La posguerra es una ruptura y un nuevo comienzo organizado en torno a dos superpotencias."
+      },
+      "question": {
+        "fr": "Pourquoi 1945 marque-t-elle une rupture dans l'ordre mondial ?",
+        "es": "¿Por qué 1945 marca una ruptura en el orden mundial?"
+      },
+      "answer": {
+        "fr": "Parce que la guerre détruit l'ancien équilibre et conduit à créer l'ONU.",
+        "es": "Porque la guerra destruye el antiguo equilibrio y conduce a la creación de la ONU."
+      }
+    }
+  ]
+}

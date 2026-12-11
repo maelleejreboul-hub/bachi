@@ -1,0 +1,35 @@
+{
+  "sheets": [
+    {
+      "id": "vocabulary-connectors",
+      "category": "vocabulary",
+      "icon": "🔗",
+      "content": {
+        "title": {
+          "fr": "Mots de liaison",
+          "es": "Conectores"
+        },
+        "short": {
+          "fr": "Expressions pour relier vos idées en espagnol.",
+          "es": "Expresiones para enlazar tus ideas en español."
+        },
+        "groups": [
+          {
+            "title": {
+              "fr": "Ajouter une idée",
+              "es": "Añadir una idea"
+            },
+            "items": [
+              {
+                "term": "además",
+                "meaning": "de plus / en outre",
+                "example": "Me gusta viajar. Además, conocer otras culturas enriquece.",
+                "alternatives": ["asimismo", "también"]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
