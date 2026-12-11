@@ -2480,6 +2480,29 @@ function validateEditableContent(data) {
   return { session: data.session.trim(), items, addedSheets, sheetAdditions };
 }
 
+function ensureBilingual(item) {
+  const editLang = item.editLang || "fr";
+  const otherLang = editLang === "fr" ? "es" : "fr";
+
+  function fill(field) {
+    if (!item[field]) return;
+    if (typeof item[field] === "string") {
+      item[field] = { fr: editLang === "fr" ? item[field] : "", es: editLang === "es" ? item[field] : "" };
+    } else if (item[field] && typeof item[field] === "object" && !Array.isArray(item[field])) {
+      if (!item[field].fr && item[field].es) item[field].fr = item[field].es;
+      if (!item[field].es && item[field].fr) item[field].es = item[field].fr;
+    }
+  }
+
+  fill("title");
+  fill("subtitle");
+  fill("lead");
+  fill("takeaway");
+  fill("question");
+  fill("answer");
+  fill("summary");
+}
+
 async function loadEditableContent() {
   const status = document.querySelector("#content-load-error");
   if (window.location.protocol === "file:") {
@@ -2490,42 +2513,47 @@ async function loadEditableContent() {
   }
 
   try {
-    const siteResponse = await fetch("./content/site-content.json", { cache: "no-store" });
-    if (siteResponse.ok) {
-      const siteData = await siteResponse.json();
-      coefficientData = { session: siteData.session, items: siteData.coefficients };
-    }
-
 
     const sheetsResponse = await fetch("./content/sheets.json", { cache: "no-store" });
     if (sheetsResponse.ok) {
       const sheetsData = await sheetsResponse.json();
-      if (sheetsData.sheets) sheets.push(...sheetsData.sheets);
+      if (sheetsData.sheets) {
+        sheetsData.sheets.forEach(s => ensureBilingual(s));
+        sheets.push(...sheetsData.sheets);
+      }
     }
 
     const grammarResponse = await fetch("./content/grammar.json", { cache: "no-store" });
     if (grammarResponse.ok) {
       const grammarData = await grammarResponse.json();
-      if (grammarData.sheets) grammarSheets.push(...grammarData.sheets);
+      if (grammarData.sheets) {
+        grammarData.sheets.forEach(s => ensureBilingual(s));
+        grammarSheets.push(...grammarData.sheets);
+      }
     }
 
     const worksResponse = await fetch("./content/works.json", { cache: "no-store" });
     if (worksResponse.ok) {
       const worksData = await worksResponse.json();
-      if (worksData.works) literaryWorks.push(...worksData.works);
+      if (worksData.works) {
+        worksData.works.forEach(w => ensureBilingual(w));
+        literaryWorks.push(...worksData.works);
+      }
     }
 
     const quizzesResponse = await fetch("./content/quizzes.json", { cache: "no-store" });
     if (quizzesResponse.ok) {
       const quizzesData = await quizzesResponse.json();
-      if (quizzesData.quizzes) quizzes.push(...quizzesData.quizzes);
+      if (quizzesData.quizzes) {
+        quizzesData.quizzes.forEach(q => ensureBilingual(q));
+        quizzes.push(...quizzesData.quizzes);
+      }
     }
     contentLoadErrorKey = "";
     status.hidden = true;
     status.textContent = "";
     renderSheets();
     renderProgress();
-    renderCoefficients();
     renderGrammarCards();
     renderRoute();
   } catch (error) {
