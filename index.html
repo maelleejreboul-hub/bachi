@@ -89,7 +89,7 @@
       </section>
 
       <section class="quick-stats" aria-label="Contenu du site" data-i18n-aria="statsLabel">
-        <div class="stat"><strong>24</strong><span data-i18n="statSheets">fiches pour réviser</span></div>
+        <div class="stat"><strong id="stat-sheet-count">24</strong><span data-i18n="statSheets">fiches pour réviser</span></div>
         <div class="stat-divider"></div>
         <div class="stat"><strong>03</strong><span data-i18n="statSubjects">matières essentielles</span></div>
         <div class="stat-divider"></div>
@@ -107,10 +107,10 @@
         </div>
         <div class="library-toolbar">
           <div class="filter-list" role="group" aria-label="Filtrer par matière" data-i18n-aria="filterLabel">
-            <button class="filter-chip is-active" data-filter="all" type="button" data-i18n="filterAll">Tout voir <span>24</span></button>
-            <button class="filter-chip" data-filter="history" type="button" data-i18n="filterHistory">Histoire <span>10</span></button>
-            <button class="filter-chip" data-filter="geography" type="button" data-i18n="filterGeography">Géographie <span>09</span></button>
-            <button class="filter-chip" data-filter="literature" type="button" data-i18n="filterLiterature">Littérature <span>05</span></button>
+            <button class="filter-chip is-active" aria-pressed="true" data-filter="all" type="button" data-i18n="filterAll">Tout voir <span>24</span></button>
+            <button class="filter-chip" aria-pressed="false" data-filter="history" type="button" data-i18n="filterHistory">Histoire <span>10</span></button>
+            <button class="filter-chip" aria-pressed="false" data-filter="geography" type="button" data-i18n="filterGeography">Géographie <span>09</span></button>
+            <button class="filter-chip" aria-pressed="false" data-filter="literature" type="button" data-i18n="filterLiterature">Littérature <span>05</span></button>
           </div>
           <label class="search-box">
             <span class="search-icon" aria-hidden="true">⌕</span>
@@ -143,9 +143,9 @@
         </div>
         <div class="grammar-toolbar">
           <div class="filter-list" role="group" aria-label="Filtrer les fiches de grammaire" data-i18n-aria="grammarFilterLabel">
-            <button class="grammar-filter is-active" data-grammar-filter="all" type="button" data-i18n="gramFilterAll">Tout voir</button>
-            <button class="grammar-filter" data-grammar-filter="vocabulary" type="button" data-i18n="gramFilterVocab">Vocabulaire</button>
-            <button class="grammar-filter" data-grammar-filter="tense" type="button" data-i18n="gramFilterTenses">Temps verbaux</button>
+            <button class="grammar-filter is-active" aria-pressed="true" data-grammar-filter="all" type="button" data-i18n="gramFilterAll">Tout voir</button>
+            <button class="grammar-filter" aria-pressed="false" data-grammar-filter="vocabulary" type="button" data-i18n="gramFilterVocab">Vocabulaire</button>
+            <button class="grammar-filter" aria-pressed="false" data-grammar-filter="tense" type="button" data-i18n="gramFilterTenses">Temps verbaux</button>
           </div>
         </div>
         <div class="grammar-grid" id="grammar-grid"></div>
