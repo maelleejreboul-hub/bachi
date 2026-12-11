@@ -1,2 +1,3 @@
-# Ensure the admin panel is reachable at /admin/ (with trailing slash)
-/admin /admin/ 301
+# Admin panel redirects
+/admin    /admin/    301
+/admin/   /admin/index.html  200
