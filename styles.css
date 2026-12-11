@@ -1101,6 +1101,7 @@ body { font-size: 16px; }
 .site-footer { min-height: 100px; padding: 22px 6%; }
 .site-footer > p, .footer-end { font-size: 13px; }
 
+.library-link { margin-top: 28px; }
 .detail-page { min-height: calc(100vh - 86px); padding: 45px 0 90px; background: linear-gradient(145deg, #fcf7ff, #f3edff 55%, #fdebf4); }
 .detail-wrap { width: min(1180px, 88%); margin: 0 auto; }
 .detail-back { display: inline-flex; align-items: center; gap: 12px; padding: 11px 0; margin-bottom: 20px; color: var(--teal); font-size: 15px; font-weight: 900; }

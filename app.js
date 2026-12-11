@@ -843,6 +843,7 @@ const translations = {
     aboutEyebrow: "POUR LE PARCOURS BACHIBAC", aboutTitle: "Deux langues.<br /><span>Un même élan.</span>",
     aboutDescription: "Revision Bachi est un espace de révision pensé pour les élèves de Terminale Bachibac. Des repères accessibles pour naviguer entre les programmes français et espagnols, gagner en confiance et avancer à ton rythme.",
     aboutDisclaimer: "Un support de révision, pas un remplacement de tes cours : vérifie toujours les consignes et les œuvres données par ton professeur.",
+    libraryLink: "Toutes les fiches détaillées", quizLibraryLink: "Tous les quiz", teacherGuide: "Guide enseignants",
     backToSheets: "À toi de jouer", footerLine: "Fait avec soin pour celles et ceux qui avancent entre deux cultures.", backTop: "Retour en haut ↑",
     subject: { history: "Histoire", geography: "Géographie", literature: "Littérature" },
     open: "Ouvrir la fiche", complete: "Marquer comme révisée", completed: "Révisée", completeAction: "Marquer comme révisée",
@@ -985,6 +986,7 @@ const translations = {
     aboutEyebrow: "PARA EL RECORRIDO BACHIBAC", aboutTitle: "Dos lenguas.<br /><span>Un mismo impulso.</span>",
     aboutDescription: "Revision Bachi es un espacio de repaso pensado para estudiantes de Terminale Bachibac. Referencias accesibles para moverse entre los programas francés y español, ganar confianza y avanzar a tu ritmo.",
     aboutDisclaimer: "Un apoyo para repasar, no un sustituto de tus clases: comprueba siempre las indicaciones y las obras que te haya dado tu profesor.",
+    libraryLink: "Todas las fichas detalladas", quizLibraryLink: "Todos los quiz", teacherGuide: "Guía para docentes",
     backToSheets: "Ahora te toca", footerLine: "Hecho con cariño para quienes avanzan entre dos culturas.", backTop: "Volver arriba ↑",
     subject: { history: "Historia", geography: "Geografía", literature: "Literatura" },
     open: "Abrir la ficha", complete: "Marcar como repasada", completed: "Repasada", completeAction: "Marcar como repasada",
@@ -2169,6 +2171,9 @@ function setLanguage(nextLanguage) {
   document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
     const key = element.dataset.i18nAlt;
     if (translations[language][key]) element.alt = translations[language][key];
+  });
+  document.querySelectorAll("[data-lang-href]").forEach((element) => {
+    element.href = element.dataset.langHref.replace("{lang}", language);
   });
   document.querySelector("#language-switch").setAttribute("aria-label", language === "fr" ? "Cambiar idioma a español" : "Changer la langue en français");
   document.querySelector("#menu-toggle").setAttribute("aria-label", t("menuOpen"));
