@@ -11,7 +11,6 @@ quiz: langue/temps-et-modes
 | Point | Réflexe de rappel | Exemple |
 | --- | --- | --- |
 | **Articles définis (*el, la, los, las*)** | Utilisés pour les généralités et notions abstraites (souvent sans article en français). *El* devant un nom féminin singulier commençant par *a-*/*ha-* tonique, mais l'accord reste féminin. | *La educación pública es clave.* / *El agua fría* → *las aguas frías*. |
-| **Jours de la semaine** | *El lunes* = lundi précis ; *los lunes* = tous les lundis (habitude). | *El lunes tengo examen; los lunes estudio en la biblioteca.* |
 | **Articles indéfinis (*un, una, unos, unas*)** | Pas de partitif « du / de la / des » : on omet l'article devant un nom non comptable ou au pluriel générique. | *Busco información y ejemplos.* / *Leen artículos.* |
 | **Sans *un/una*** | Pas d'article indéfini devant *otro, cierto, semejante, parecido* ou *medio*. | *Dame otra idea.* / *Es medio día.* |
 
