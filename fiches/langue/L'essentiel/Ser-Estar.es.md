@@ -1,8 +1,8 @@
 ---
 titre: Ser y Estar
-sous_titre: Esencia, estado y cambios de sentido
+sous_titre: Identidad, estado y matices de sentido
 ordre: 8
-resume: Diferencia entre cualidades permanentes o de identidad (ser) y estados, ubicaciones o resultados (estar).
+resume: Saber cuándo elegir ser o estar, detectar las trampas de ubicación y dominar los adjetivos que cambian de sentido.
 quiz: langue/temps-et-modes
 ---
 

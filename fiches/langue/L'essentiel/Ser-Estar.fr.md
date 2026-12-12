@@ -1,8 +1,8 @@
 ---
 titre: Ser et Estar
-sous_titre: Essence, état et changements de sens
+sous_titre: Identité, état et nuances de sens
 ordre: 8
-resume: Différence entre les caractéristiques permanentes ou d'identité (ser) et les états, localisations ou résultats (estar).
+resume: Savoir quand choisir ser ou estar, repérer les pièges de localisation et maîtriser les adjectifs qui changent de sens.
 quiz: langue/temps-et-modes
 ---
 
