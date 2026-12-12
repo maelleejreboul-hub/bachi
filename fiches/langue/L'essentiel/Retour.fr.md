@@ -1,63 +1,40 @@
 ---
-titre: Noms, déterminants et pronoms
-sous_titre: Fiche de révision — le groupe nominal en espagnol
+titre: Rappel express — Déterminants, démonstratifs et indéfinis
+sous_titre: Check-list rapide pour ne plus faire de fautes d'accord ou de calque
 ordre: 9
-resume: L'essentiel pour réviser rapidement le genre, les articles, les possessifs, les démonstratifs et les indéfinis au niveau Bachibac.
+resume: Rappel synthétique sur les articles définis et indéfinis, les démonstratifs, les indéfinis de quantité, cada et le couple mucho / muy.
 quiz: langue/temps-et-modes
 ---
 
-## 1. Bases : genre, nombre et chiffres
+## Articles définis et indéfinis
 
-- **N1 — Masculin / Féminin :** Repérer les terminaisons typiques et les exceptions de genre.
-- **N2 — Singulier / Pluriel :** Ajouter *-s* ou *-es* et gérer les changements orthographiques de fin de mot.
-- **N3 — Noms de pays, régions et continents :** Savoir quand l'article défini est obligatoire, facultatif ou absent.
-- **N4 — Nombres de 0 à 1000 :** Retenir l'orthographe et les règles d'accord des nombres cardinaux.
-- **N5 — Nombres ordinaux (*primero, segundo...*) :** Connaître l'ordre et l'apocope devant un nom masculin singulier (*primer, tercer*).
-- **N6 — Pourcentages :** Accorder et formuler les pourcentages correctement.
-- **N7 — L'heure (*¿Qué hora es?*) :** Exprimer l'heure exacte et les repères temporels courants.
+| Point | Réflexe de rappel | Exemple |
+| --- | --- | --- |
+| **Articles définis (*el, la, los, las*)** | Utilisés pour les généralités et notions abstraites (souvent sans article en français). *El* devant un nom féminin singulier commençant par *a-*/*ha-* tonique, mais l'accord reste féminin. | *La educación pública es clave.* / *El agua fría* → *las aguas frías*. |
+| **Jours de la semaine** | *El lunes* = lundi précis ; *los lunes* = tous les lundis (habitude). | *El lunes tengo examen; los lunes estudio en la biblioteca.* |
+| **Articles indéfinis (*un, una, unos, unas*)** | Pas de partitif « du / de la / des » : on omet l'article devant un nom non comptable ou au pluriel générique. | *Busco información y ejemplos.* / *Leen artículos.* |
+| **Sans *un/una*** | Pas d'article indéfini devant *otro, cierto, semejante, parecido* ou *medio*. | *Dame otra idea.* / *Es medio día.* |
 
-## 2. Articles et formes neutres
+## Démonstratifs (adjectifs et pronoms)
 
-- **N8 — Articles définis (*el, la, los, las*) :** Employer l'article défini dans les cas généraux et connus du contexte.
-- **N9 — Articles définis : emplois différents du français :** Repérer les cas où l'espagnol utilise l'article alors que le français ne le met pas.
-- **N10 — Jours de la semaine (*el, los lunes*) :** Distinguer un jour ponctuel (*el lunes*) d'une habitude (*los lunes*).
-- **N11 — Articles indéfinis (*un, una / unos, unas*) :** Utiliser l'article indéfini pour introduire un élément non identifié.
-- **N12 — *De, du, de la... → Ø* :** Ne pas traduire mot à mot le partitif français.
-- **N13 — Sans article indéfini devant *otro, cierto, semejante, parecido, medio* :** Omettre *un/una* devant ces mots précis.
-- **N14 — *Lo + adjectif* :** Nominaliser une idée générale ou abstraite (ex. *lo importante*).
+- **Proximité (3 niveaux) :**
+  - **Este / esta / estos / estas :** proche de moi (ou présent). *Este argumento es sólido.*
+  - **Ese / esa / esos / esas :** proche de l'interlocuteur ou déjà évoqué. *Esa idea ya salió antes.*
+  - **Aquel / aquella / aquellos / aquellas :** éloigné dans l'espace ou le temps passé. *En aquella época...*
+- **Pronoms démonstratifs :** reprennent un élément déjà mentionné avec la même nuance de distance. *De los dos textos, este es más claro.*
+- **« Celui / celle / ceux / celles de » :** se rend par *el / la / los / las + de* (sans pronom démonstratif). *La postura de España y la de Francia.*
 
-## 3. Possessifs, démonstratifs et nuances expressives
+## Indéfinis de quantité, *cada* et *mucho / muy*
 
-- **N15 — Adjectifs possessifs (*mi, tu, su...*) :** Accorder avec l'objet possédé (et non avec la personne qui possède).
-- **N16 — Article défini à la place du possessif :** Préférer *el/la/los/las* devant les parties du corps ou vêtements si le possesseur est clair.
-- **N17 — Pronoms possessifs (*el mío, el tuyo...*) :** Employer les formes toniques pour éviter la répétition du nom.
-- **N18 — *Mío, tuyo...* (*à toi, à moi / un de mes...*) :** Construire les tournures possessives après le nom ou avec *uno de*.
-- **N19 — Adjectifs démonstratifs (*este, ese, aquel*) :** Choisir selon la proximité spatiale, temporelle ou discursive.
-- **N20 — Pronoms démonstratifs (*éste, ése, aquél*) :** Remplacer un nom déjà cité en conservant la nuance de distance.
-- **N21 — *Celui, celle, ceux, celles de → el, la, los, las de* :** Traduire ces équivalents sans calquer le français.
-- **N22 — L'apocope :** Repérer les mots qui perdent leur fin devant un nom (ex. *buen, mal, gran, algún, ningún*).
-- **N23 — *Muy + adjectif* / Adjectif en *-ísimo* :** Intensifier une qualité de façon simple ou marquée.
-- **N24 — Adjectif à la place de l'adverbe de manière :** Utiliser un adjectif accordé quand l'espagnol le privilégie sur l'adverbe en *-mente*.
-- **N25 — Diminutifs en *-ito(s), -ita(s)* :** Nuancer l'affectivité, la petitesse ou l'atténuation.
-- **N26 — Suffixes de l'espagnol :** Identifier les valeurs expressives, augmentatives ou péjoratives des suffixes.
-
-## 4. Indéfinis, quantité et pièges fréquents
-
-- **N27 — *Algo ≠ Nada / Alguien ≠ Nadie* :** Opposer les termes positifs et négatifs pour les choses et les personnes.
-- **N28 — Exprimer une quantité : les indéfinis :** Choisir le bon marqueur de quantité selon le contexte.
-- **N29 — *Mucho ≠ Muy* :** *Muy* est invariable (devant adjectif/adverbe) ; *mucho* s'accorde ou modifie un verbe.
-- **N30 — *Cualquiera* :** Traduire « n'importe quel » et gérer son accord ou son apocope (*cualquier*).
-- **N31 — Traduire « Tout » (*todo, muy...*) :** Choisir l'équivalent exact selon le sens (« totalité », « très », « chaque »).
-- **N32 — *Y todo* :** Employer cette expression pour renforcer une idée ou un ajout surprenant.
-- **N33 — *Cada* :** Utiliser *cada* (invariable) pour exprimer la répétition ou la répartition.
-- **N34 — *Los otros, los demás* :** Distinguer les deux manières de désigner les autres éléments ou personnes.
-- **N35 — *Medio, a medio, a medias* :** Nuancer « à moitié », « à demi » ou « inachevé ».
-- **N36 — *Solo ≠ Único* :** Différencier « seulement / seul » de « unique »[cite: 2].
-
-## Réflexe de révision rapide
-
-- **À retenir pour l'écrit :** Vérifier l'accord en genre/nombre, éviter le calque de « du/de la » ou « celui de », et soigner les paires pièges (*ser/estar*, *mucho/muy*, *solo/único*).
+- ***Mucho* vs *Muy* :**
+  - **Muy** (invariable) : devant un adjectif ou un adverbe. *Es muy útil.* / *Habla muy bien.*
+  - **Mucho** : invariable avec un verbe (*Trabaja mucho*) ; variable en genre et nombre devant un nom (*mucho tiempo, mucha paciencia, muchos datos, muchas causas*).
+- ***Cada* :** invariable, s'emploie au singulier pour exprimer la répétition ou la répartition. *Cada alumno tiene su tema.* / *Cada dos días.*
+- **Quantité indéfinie courante :**
+  - *Algo* (quelque chose) / *alguien* (quelqu'un) ↔ *nada* (rien) / *nadie* (personne). Si *nada* ou *nadie* suit le verbe, ajouter *no* avant le verbe (*No hay nada* = *Nada hay*).
+  - *Todo* s'accorde devant un déterminant (*todos los días, toda la clase*) ; « tout » = « très » devant un adjectif seul se traduit par *muy* (*está muy cansada*).
+  - *Cualquiera* (« n'importe quel ») devient *cualquier* devant un nom singulier (*cualquier persona*).
 
 ::: exemple
-*En este texto, los demás argumentos refuerzan la idea principal sin repetir lo dicho.*
+*En aquella época, cada estudiante defendía su postura con muchos argumentos, pero no había nada seguro.*
 :::
