@@ -3,7 +3,7 @@ titre: Catégorie N — Noms, déterminants et pronoms
 sous_titre: Fiche de révision — le groupe nominal en espagnol
 ordre: 9
 resume: L'essentiel pour réviser rapidement le genre, les articles, les possessifs, les démonstratifs et les indéfinis au niveau Bachibac.
-quiz: langue/nom-et-determinants
+quiz: langue/L'essentiel
 ---
 
 ## 1. Bases : genre, nombre et chiffres
