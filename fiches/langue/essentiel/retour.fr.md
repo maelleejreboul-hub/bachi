@@ -1,18 +1,18 @@
 ---
-titre: Rappel express — Déterminants, démonstratifs et indéfinis
+titre: Rappel express — Déterminants, démonstratifs, indéfinis et vouvoiement
 sous_titre: Check-list rapide pour ne plus faire de fautes d'accord ou de calque
 ordre: 9
-resume: Rappel synthétique sur les articles définis et indéfinis, les démonstratifs, les indéfinis de quantité, cada et le couple mucho / muy.
+resume: Rappel synthétique sur le vouvoiement (usted / ustedes), les démonstratifs, les indéfinis de quantité, cada et le couple mucho / muy.
 quiz: langue/temps-et-modes
 ---
 
-## Articles définis et indéfinis
+## Vouvoiement : *usted* et *ustedes*
 
 | Point | Réflexe de rappel | Exemple |
 | --- | --- | --- |
-| **Articles définis (*el, la, los, las*)** | Utilisés pour les généralités et notions abstraites (souvent sans article en français). *El* devant un nom féminin singulier commençant par *a-*/*ha-* tonique, mais l'accord reste féminin. | *La educación pública es clave.* / *El agua fría* → *las aguas frías*. |
-| **Articles indéfinis (*un, una, unos, unas*)** | Pas de partitif « du / de la / des » : on omet l'article devant un nom non comptable ou au pluriel générique. | *Busco información y ejemplos.* / *Leen artículos.* |
-| **Sans *un/una*** | Pas d'article indéfini devant *otro, cierto, semejante, parecido* ou *medio*. | *Dame otra idea.* / *Es medio día.* |
+| ***Usted* (singulier)** | S'adresse à une personne (politesse, cadre formel, autorité). Le verbe se conjugue à la **3e personne du singulier** (*él / ella*), même si l'on traduit par « vous » en français. | *¿Cómo está usted?* / *Le pido que me envíe el dossier.* |
+| ***Ustedes* (pluriel)** | S'adresse à plusieurs personnes. En espagnol d'Amérique, c'est le « vous » standard (formel et familier) ; en Espagne, c'est surtout formel. Le verbe se conjugue à la **3e personne du pluriel** (*ellos / ellas*). | *Ustedes tienen razón.* / *Pasen por aquí, por favor.* |
+| **Pronoms et possessifs associés** | On utilise les pronoms compléments et réfléchis de 3e personne (*lo/la/le, se*) et le possessif *su(s)* (parfois précisé avec *de usted / de ustedes* pour lever l'ambiguïté). | *Le agradezco su respuesta.* / *¿Es este informe suyo o de usted?* |
 
 ## Démonstratifs (adjectifs et pronoms)
 
