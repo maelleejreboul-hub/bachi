@@ -1,5 +1,5 @@
 ---
-titre: Ser et Estar
+titre: Ser y Estar
 sous_titre: Identité, état et nuances de sens
 ordre: 8
 resume: Savoir quand choisir ser ou estar, repérer les pièges de localisation et maîtriser les adjectifs qui changent de sens.
