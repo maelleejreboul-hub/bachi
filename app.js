@@ -2212,7 +2212,7 @@ function getSearchText(sheet) {
 function renderSheets() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const filtered = sheets.filter((sheet) => {
-    return (activeFilter === "all" || sheet.subject === activeFilter) &&
+    return (activeFilter === "subjects" || sheet.subject === activeFilter) &&
       (!query || getSearchText(sheet).includes(query));
   });
 
