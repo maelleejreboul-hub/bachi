@@ -1,6 +1,7 @@
 ---
 titre: Quiz — Test  
 Description: Historia de una maestra  
+fiche: litterature/historia-de-una-maestra/panorama
 melanger: oui  
 ordre: 
 ---

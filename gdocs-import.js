@@ -7,6 +7,9 @@
  *
  *   - characters typed as text are escaped:  \- \> \# \: 1\.  \[x\] sous\_titre
  *   - checked checklist items come out struck through:  - [x] ~~Réponse~~
+ *   - an answer box may come out without its bullet, or alone on its line with
+ *     the text of the answer in the next paragraph
+ *   - a heading typed in bold comes out as  ## **Question ?**
  *   - typing --- may turn into a dash (— or —-), and quotes become “curly”
  *   - pictures are embedded as  ![][image1]  plus a huge  [image1]: <data:…>  line
  *
@@ -28,6 +31,9 @@ const FRONT_KEYS = new Set([
 
 const FENCE = /^\s*(`{3,}|~{3,})/;
 const TASK = /^\s*[-*+]\s+\[[ xX]\]\s/;
+const EMPTY_TASK = /^\s*[-*+]\s+\[[ xX]\]\s*$/;
+/* A line that opens a block of its own (heading, quote, :::, list item, table row), so not the text of an answer. */
+const BLOCK_START = /^\s*(?:#{1,6}\s|>|:::|\||(?:[-*+]|\d{1,3}[.)])\s)/;
 
 /** A line that was meant as `---`: hyphens, or dashes Google Docs autocorrected, or a horizontal rule. */
 function isDelimiter(line) {
@@ -88,11 +94,15 @@ function cleanBodyLine(line) {
   // A block line that was put in bold or italics: **::: retenir** → ::: retenir
   text = text.replace(/^(\s*)(\*\*|\*|__|_)(:::.*?)\2\s*$/, "$1$3");
 
+  // A heading typed in bold: ## **Question ?** → ## Question ?
+  text = text.replace(/^(#{1,6}\s+)(\*\*|__)(?!\s)((?:(?!\2).)+?)\2\s*$/, "$1$3");
+
   // Quiz answers: \[x\] / [ ] / ☑ / ☐, with or without a bullet, possibly struck through.
-  const box = text.match(/^(\s*)(?:[-*+]\s+)?(?:\\?\[\s*([xX✓✔]?)\s*\\?\]|([☐⬜])|([☑☒✅]))\s+(.*)$/);
+  // The box may stand alone on its line: normalizeSource() then looks for its text below.
+  const box = text.match(/^(\s*)(?:[-*+]\s+)?(?:\\?\[\s*([xX✓✔]?)\s*\\?\]|([☐⬜])|([☑☒✅]))(?:\s+(.*))?$/);
   if (box) {
     const checked = Boolean(box[2] || box[4]);
-    let answer = box[5].trim();
+    let answer = (box[5] || "").trim();
     const struck = answer.match(/^~~(.*)~~$/);
     if (struck) answer = struck[1].trim();
     text = `${box[1]}- [${checked ? "x" : " "}] ${answer}`;
@@ -110,10 +120,12 @@ function normalizeSource(source) {
   const body = front ? front.rest : lines;
 
   let inFence = false;
+  let emptyBox = -1; // index in `cleaned` of an answer box still waiting for its text
   const cleaned = [];
   body.forEach((line) => {
     if (FENCE.test(line)) {
       inFence = !inFence;
+      emptyBox = -1;
       cleaned.push(line);
       return;
     }
@@ -123,6 +135,18 @@ function normalizeSource(source) {
     }
     const result = cleanBodyLine(line);
     if (result === null) return;
+    // A box alone on its line, its text in the next paragraph: put them back on one line.
+    // The text's own line stays, empty, so that line numbers in messages do not move.
+    if (emptyBox !== -1 && result.trim()) {
+      const box = emptyBox;
+      emptyBox = -1;
+      if (!BLOCK_START.test(result)) {
+        cleaned[box] = `${cleaned[box].trimEnd()} ${result.trim()}`;
+        cleaned.push("");
+        return;
+      }
+    }
+    if (EMPTY_TASK.test(result)) emptyBox = cleaned.length;
     // The explanation typed right under the last answer must not be glued to that answer.
     const previous = cleaned[cleaned.length - 1];
     if (previous !== undefined && TASK.test(previous) && result.trim() && !/^\s/.test(result) && !/^([-*+]|\d{1,3}[.)])\s/.test(result)) cleaned.push("");
