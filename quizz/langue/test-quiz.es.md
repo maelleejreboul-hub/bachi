@@ -1,18 +1,20 @@
+---
 titre: Quiz — Test  
 Description: Historia de una maestra  
 fiche: Test  
 melanger: oui  
 ordre: 
+---
 
 Une phrase d'introduction facultative, avant la première question.
 
-#### **Cuando se lee:** 
+## **Cuando se lee:** 
 
-#### **1\) «Gabriela ejerce en lugares diversos»**
+## **1\) «Gabriela ejerce en lugares diversos»**
 
-#### **2\) «Su itinerario amplía (= élargit) su conciencia social»**
+## **2\) «Su itinerario amplía (= élargit) su conciencia social»**
 
-#### **¿Cómo se relacionan estas dos ideas?**
+## **¿Cómo se relacionan estas dos ideas?**
 
 [ ] La primera es una opinión personal; la segunda reproduce necesariamente una cita del texto. 
 
@@ -24,7 +26,7 @@ La primera enuncia un hecho narrativo; la segunda interpreta su posible signific
 
 L'explication (facultative) : elle s'affiche quand l'élève a répondu.
 
-#### **¿Qué conclusión responde mejor a la problemática: "¿Hasta qué punto la educación transforma la sociedad en *Historia de una maestra*?" ?** 
+## **¿Qué conclusión responde mejor a la problemática: "¿Hasta qué punto la educación transforma la sociedad en *Historia de una maestra*?" ?** 
 
 [ ] La historia de Gabriela presenta diferentes etapas y explica algunos acontecimientos de la España del siglo XX. 
 
@@ -38,7 +40,7 @@ La educación es un asunto esencial, como sucede en muchos libros dedicados al p
 
 Quand plusieurs réponses sont cochées \[x\], l'élève peut en choisir plusieurs puis clique sur « Vérifier ».
 
-#### **Qué debe componer un párrafo de análisis literario bien construido?**
+## **Qué debe componer un párrafo de análisis literario bien construido?**
 
 [ ] Ejemplo narrativo, comentario general, resumen de la obra y opinión personal. 
 
