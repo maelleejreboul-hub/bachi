@@ -1,8 +1,8 @@
-`titre: Quiz — Test`  
-`Description: Historia de una maestra`  
-`fiche: Test`  
-`melanger: oui`  
-`ordre:` 
+titre: Quiz — Test  
+Description: Historia de una maestra  
+fiche: Test  
+melanger: oui  
+ordre: 
 
 Une phrase d'introduction facultative, avant la première question.
 
@@ -14,25 +14,25 @@ Une phrase d'introduction facultative, avant la première question.
 
 #### **¿Cómo se relacionan estas dos ideas?**
 
-`[ ]` La primera es una opinión personal; la segunda reproduce necesariamente una cita del texto. 
+[ ] La primera es una opinión personal; la segunda reproduce necesariamente una cita del texto. 
 
-`[x]` 
+[x] 
 
 La primera enuncia un hecho narrativo; la segunda interpreta su posible significado. 
 
-`[ ]` La primera es una opinión personal; la segunda reproduce necesariamente una cita del texto. 
+[ ] La primera es una opinión personal; la segunda reproduce necesariamente una cita del texto. 
 
 L'explication (facultative) : elle s'affiche quand l'élève a répondu.
 
 #### **¿Qué conclusión responde mejor a la problemática: "¿Hasta qué punto la educación transforma la sociedad en *Historia de una maestra*?" ?** 
 
-`[ ]` La historia de Gabriela presenta diferentes etapas y explica algunos acontecimientos de la España del siglo XX. 
+[ ] La historia de Gabriela presenta diferentes etapas y explica algunos acontecimientos de la España del siglo XX. 
 
-`[x]` 
+[x] 
 
-La enseñanza aparece como promesa de emancipación, aunque la historia muestra que esta promesa puede tener debilidades`.`
+La enseñanza aparece como promesa de emancipación, aunque la historia muestra que esta promesa puede tener debilidades.
 
-`[ ]` 
+[ ] 
 
 La educación es un asunto esencial, como sucede en muchos libros dedicados al pasado. 
 
@@ -40,10 +40,10 @@ Quand plusieurs réponses sont cochées \[x\], l'élève peut en choisir plusieu
 
 #### **Qué debe componer un párrafo de análisis literario bien construido?**
 
-`[ ]` Ejemplo narrativo, comentario general, resumen de la obra y opinión personal. 
+[ ] Ejemplo narrativo, comentario general, resumen de la obra y opinión personal. 
 
-`[ ]` Afirmación inicial, enumeración de episodios y cambio de tema. 
+[ ] Afirmación inicial, enumeración de episodios y cambio de tema. 
 
-`[x]` Ejemplo narrativo, comentario general, resumen de la obra y opinión personal. 
+[x] Ejemplo narrativo, comentario general, resumen de la obra y opinión personal. 
 
 Explication.
