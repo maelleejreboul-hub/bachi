@@ -960,7 +960,14 @@ function parseQuiz(doc, ctx) {
 
   blocks.forEach((block) => {
     if (block.type === "heading" && block.level <= 2) {
-      current = { heading: block, blocks: [] };
+      // Google Docs: a question typed over several heading lines in a row is one question.
+      // The first line stays its title, the next ones become the text shown above the answers.
+      if (current && block.level === current.heading.level && current.blocks.length === current.merged) {
+        current.blocks.push({ type: "paragraph", text: block.text, line: block.line });
+        current.merged += 1;
+        return;
+      }
+      current = { heading: block, blocks: [], merged: 0 };
       questions.push(current);
     } else if (current) current.blocks.push(block);
     else intro.push(block);
@@ -972,6 +979,7 @@ function parseQuiz(doc, ctx) {
     intro,
     questions: questions.map((question, number) => {
       const where = `question ${number + 1} (ligne ${question.heading.line})`;
+      if (question.merged) ctx.warn(`${where} : ${question.merged + 1} titres « ## » à la suite ont été réunis en une seule question — s'il s'agit de questions différentes, ajoute des réponses sous chacune`);
       const listIndex = question.blocks.findIndex((block) => block.type === "list" && block.items.length && block.items.every((item) => item.task !== null));
       if (listIndex === -1) {
         ctx.error(`${where} : aucune réponse trouvée. Écris les réponses sous la forme « - [ ] fausse » et « - [x] juste »`);
